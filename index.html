@@ -1,16 +1,2878 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="ms" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <title>Banggi Fun Run 2027</title>
-    <style>
-        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; }
-        iframe { border: none; width: 100%; height: 100%; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BANGGI FUN RUN</title>
+
+  <!-- Open Graph Meta Tags untuk pratonton cantik di Facebook & WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BANGGI FUN RUN — Acara Larian Rasmi" />
+  <meta property="og:description" content="Sertai Banggi Fun Run! Semak maklumat acara, kategori larian, hak pelari, dan pendaftaran rasmi di sini." />
+  <meta property="og:url" content="https://banggifunrun.github.io/" />
+
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: {
+              DEFAULT: '#F37021',
+              dark: '#D95D14',
+              light: '#FFF3EB'
+            },
+            darkfooter: '#1E1E1E'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #1F2937;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Montserrat', sans-serif;
+    }
+    .poster-dropzone.dragover {
+      border-color: #F37021;
+      background-color: #FFF3EB;
+    }
+    .checker-bg {
+      background-image: linear-gradient(45deg, #e5e7eb 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e7eb 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
 </head>
-<body>
-    <iframe src="https://script.google.com/macros/s/AKfycbzeuvvW99_QJqfu17L46nsuhfme12Ufng4fiF5myNuHyVCbZWsetrOFkgjNz3gcbQ60mQ/exec"></iframe>
+<body class="bg-white text-gray-800 antialiased flex flex-col min-h-screen">
+
+  <!-- ==================== BAR KAWALAN PENTADBIR ==================== -->
+  <div id="adminToolbar" class="hidden bg-gray-900 text-white border-b-4 border-accent sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 bg-accent text-white text-xs font-display font-bold px-2.5 py-1 rounded uppercase tracking-wider">
+          <i class="fa-solid fa-shield-halved"></i> Mod Pentadbir Aktif
+        </span>
+        <span class="text-xs sm:text-sm text-gray-300 hidden md:inline">
+          Sunting logo, tajuk 3 warna, subteks, menu navbar, navigasi footer &amp; kategori poster.
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openEditModal('tab-utama')" type="button" class="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-dark text-white text-xs font-semibold px-3 py-1.5 rounded transition cursor-pointer">
+          <i class="fa-solid fa-pen-to-square"></i> Sunting Kandungan
+        </button>
+        <button onclick="openCategoryModal()" type="button" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded transition cursor-pointer">
+          <i class="fa-solid fa-folder-plus"></i> + Kategori Poster
+        </button>
+        <button onclick="openEditModal('tab-jenama')" type="button" class="inline-flex items-center gap-1.5 bg-gray-800 hover:bg-gray-700 border border-gray-600 text-white text-xs font-semibold px-3 py-1.5 rounded transition cursor-pointer">
+          <i class="fa-solid fa-palette"></i> Logo, Menu &amp; Footer
+        </button>
+        <button id="btnAdminLogout" type="button" class="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1.5 rounded transition cursor-pointer">
+          <i class="fa-solid fa-right-from-bracket"></i> Log Keluar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BAR NAVIGASI ATAS ==================== -->
+  <header id="mainNavbar" class="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+
+        <!-- Kumpulan Kiri: Logo Lutsinar/Ikon + Tajuk 3 Warna BANGGI FUN RUN + Subteks -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+            <div id="navbarLogoSlot" class="flex items-center justify-center shrink-0">
+              <div class="w-9 h-9 rounded-lg bg-accent flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+                <i class="fa-solid fa-person-running text-lg"></i>
+              </div>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-display font-black text-lg sm:text-2xl tracking-tight leading-none">
+                <span id="uiBrandPart1" style="color: #111827;">BANGGI</span> <span id="uiBrandPart2" style="color: #F37021;">FUN</span> <span id="uiBrandPart3" style="color: #0284C7;">RUN</span>
+              </span>
+              <span id="uiBrandSubtext" class="text-[10px] sm:text-[11px] font-semibold text-gray-500 tracking-wide leading-tight mt-0.5">
+                Powered By YBMM
+              </span>
+            </div>
+          </a>
+
+          <button onclick="openEditModal('tab-jenama')" type="button" title="Sunting Logo, Tajuk 3 Warna, Subteks & Menu Navbar" class="admin-only hidden text-xs font-bold text-accent hover:underline cursor-pointer ml-1">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+        </div>
+
+        <!-- Kumpulan Kanan: Menu Desktop (mula dari kanan, anjak ke kiri bila bertambah) + Menu Mudah Alih -->
+        <div class="flex items-center gap-4 ml-auto">
+          <nav id="desktopNavbarMenu" class="hidden lg:flex items-center justify-end gap-6 font-display font-bold text-xs tracking-wider text-gray-700 whitespace-nowrap"></nav>
+
+          <button id="btnMobileMenu" type="button" aria-label="Menu" class="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-gray-700 hover:bg-gray-100 shrink-0">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Menu Mudah Alih -->
+      <div id="mobileMenuDropdown" class="hidden lg:hidden pb-4 pt-2 border-t border-gray-100 space-y-2 font-display font-bold text-xs tracking-wider"></div>
+    </div>
+  </header>
+
+  <!-- ==================== KANDUNGAN UTAMA ==================== -->
+  <main id="top" class="flex-1">
+
+    <!-- SKELETON PEMUATAN AWAL -->
+    <div id="initialSkeleton" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="h-10 w-3/4 skeleton rounded-lg mb-6"></div>
+      <div class="flex flex-col lg:flex-row gap-6">
+        <div class="w-full lg:w-[70%] h-80 sm:h-[440px] skeleton rounded-xl"></div>
+        <div class="w-full lg:w-[30%] h-80 sm:h-[440px] skeleton rounded-xl"></div>
+      </div>
+    </div>
+
+    <!-- AMARAN KONFIGURASI API (DIPAPAR JIKA URL GAS BELUM DIISI) -->
+    <div id="apiConfigWarning" class="hidden max-w-3xl mx-auto my-10 px-4">
+      <div class="bg-red-50 border-2 border-red-300 rounded-2xl p-6 text-center space-y-2">
+        <i class="fa-solid fa-triangle-exclamation text-3xl text-red-500"></i>
+        <h2 class="font-display font-extrabold text-lg text-red-800 uppercase">URL API Google Apps Script Belum Ditetapkan</h2>
+        <p class="text-sm text-red-700">
+          Sila buka fail <code class="bg-red-100 px-1.5 py-0.5 rounded font-bold">index.html</code> dan gantikan nilai <code class="bg-red-100 px-1.5 py-0.5 rounded font-bold">GAS_API_URL</code> dengan URL Web App Google Apps Script (<code class="bg-red-100 px-1 rounded">.../exec</code>) anda.
+        </p>
+      </div>
+    </div>
+
+    <!-- KANDUNGAN SEBENAR ACARA -->
+    <div id="eventMainContainer" class="hidden">
+
+      <!-- BAHAGIAN TAJUK UTAMA + HERO (70%) + MAKLUMAT ACARA (30%) -->
+      <section class="bg-white pt-6 pb-8 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+            <div>
+              <span class="inline-block bg-accent-light text-accent font-display font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+                <i class="fa-solid fa-fire mr-1"></i> <span id="uiHeroBadge">ACARA LARIAN RASMI</span>
+              </span>
+              <h1 id="displayTitle" class="font-display font-black text-2xl sm:text-3xl lg:text-4xl text-gray-900 uppercase leading-tight tracking-tight">
+                MEMUATKAN ACARA...
+              </h1>
+            </div>
+            <button type="button" onclick="openEditModal('tab-utama')" class="admin-only hidden inline-flex items-center gap-1.5 bg-gray-100 hover:bg-accent hover:text-white text-gray-700 text-xs font-bold px-3 py-2 rounded-lg transition cursor-pointer">
+              <i class="fa-solid fa-pen"></i> Sunting Tajuk &amp; Info
+            </button>
+          </div>
+
+          <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+            <!-- LAJUR KIRI 70%: BANNER UTAMA -->
+            <div class="w-full lg:w-[70%]">
+              <div id="heroBannerDisplay" class="space-y-4"></div>
+              <div id="heroAdminControls" class="admin-only hidden mt-4"></div>
+            </div>
+
+            <!-- LAJUR KANAN 30%: KOTAK MAKLUMAT ACARA -->
+            <aside class="w-full lg:w-[30%] bg-white border border-gray-200 rounded-xl shadow-md p-5 sm:p-6 lg:sticky lg:top-24">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+                <h2 id="uiInfoBoxTitle" class="font-display font-extrabold text-base text-gray-900 uppercase tracking-wide">
+                  MAKLUMAT ACARA
+                </h2>
+                <div class="flex items-center gap-2">
+                  <span id="badgeRegStatus" class="text-[11px] font-display font-bold px-2.5 py-0.5 rounded-full uppercase bg-green-100 text-green-700">
+                    DIBUKA
+                  </span>
+                  <button type="button" onclick="openEditModal('tab-utama')" title="Sunting Maklumat Acara" class="admin-only hidden text-accent hover:text-accent-dark text-xs cursor-pointer">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-accent-light text-accent flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-regular fa-calendar-days text-base"></i>
+                  </div>
+                  <div>
+                    <p id="uiLabelDate" class="text-xs font-bold text-gray-400 uppercase tracking-wider">TARIKH</p>
+                    <p id="displayDate" class="font-semibold text-gray-900">-</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-accent-light text-accent flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-regular fa-clock text-base"></i>
+                  </div>
+                  <div>
+                    <p id="uiLabelTime" class="text-xs font-bold text-gray-400 uppercase tracking-wider">MASA</p>
+                    <p id="displayTime" class="font-semibold text-gray-900">-</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-accent-light text-accent flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-location-dot text-base"></i>
+                  </div>
+                  <div>
+                    <p id="uiLabelLocation" class="text-xs font-bold text-gray-400 uppercase tracking-wider">LOKASI</p>
+                    <p id="displayLocation" class="font-semibold text-gray-900">-</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-gray-100">
+                <a id="btnAddToCalendar" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-display font-bold text-accent hover:text-accent-dark transition uppercase tracking-wide">
+                  <i class="fa-regular fa-calendar-plus text-sm"></i> <span id="uiCalendarLinkText">Tambah ke kalendar saya</span>
+                </a>
+              </div>
+
+              <div class="mt-5">
+                <a id="btnRegisterNow" href="#register-info" class="w-full flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white font-display font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-xl shadow-md hover:shadow-lg transition uppercase tracking-wider text-center">
+                  <span>DAFTAR SEKARANG</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+
+              <!-- Kiraan Detik Masa Nyata (Hari, Jam, Minit, Saat) di Sidebar -->
+              <div class="mt-4 bg-gray-50 rounded-xl p-3.5 text-center border border-gray-200">
+                <p id="uiSidebarRegEndsTitle" class="text-[11px] font-display font-bold text-gray-500 uppercase tracking-wider mb-2">
+                  PENDAFTARAN TAMAT PADA
+                </p>
+                <div id="sidebarCountdownBoxes" class="grid grid-cols-4 gap-1.5">
+                  <div class="bg-white border border-gray-200 rounded-lg py-1.5 px-1">
+                    <div id="sbCdDays" class="font-display font-black text-base sm:text-lg text-accent leading-none">00</div>
+                    <div class="text-[9px] font-bold text-gray-500 uppercase mt-1">Hari</div>
+                  </div>
+                  <div class="bg-white border border-gray-200 rounded-lg py-1.5 px-1">
+                    <div id="sbCdHours" class="font-display font-black text-base sm:text-lg text-gray-900 leading-none">00</div>
+                    <div class="text-[9px] font-bold text-gray-500 uppercase mt-1">Jam</div>
+                  </div>
+                  <div class="bg-white border border-gray-200 rounded-lg py-1.5 px-1">
+                    <div id="sbCdMins" class="font-display font-black text-base sm:text-lg text-gray-900 leading-none">00</div>
+                    <div class="text-[9px] font-bold text-gray-500 uppercase mt-1">Minit</div>
+                  </div>
+                  <div class="bg-white border border-gray-200 rounded-lg py-1.5 px-1">
+                    <div id="sbCdSecs" class="font-display font-black text-base sm:text-lg text-accent leading-none">00</div>
+                    <div class="text-[9px] font-bold text-gray-500 uppercase mt-1">Saat</div>
+                  </div>
+                </div>
+                <p id="displayCountdownTarget" class="text-[11px] font-medium text-gray-500 mt-2">-</p>
+              </div>
+            </aside>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- BAHAGIAN TEKS RINGKAS -->
+      <section id="about-section" class="bg-gray-50/70 py-10 border-b border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
+
+          <div class="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-display font-black text-xl sm:text-2xl text-gray-900 uppercase tracking-wide flex items-center gap-2.5">
+                <span class="w-1.5 h-7 bg-accent rounded-full inline-block"></span>
+                <span id="uiAboutSectionTitle">TENTANG ACARA</span>
+              </h2>
+              <button type="button" onclick="openEditModal('tab-tentang')" class="admin-only hidden text-xs font-bold text-accent hover:underline cursor-pointer">
+                <i class="fa-solid fa-pen"></i> Sunting Tentang, Jarak &amp; Umur
+              </button>
+            </div>
+            <p id="displayAbout" class="text-gray-700 leading-relaxed whitespace-pre-line text-sm sm:text-base mb-6">
+              -
+            </p>
+
+            <h3 id="uiCategoriesTitle" class="font-display font-bold text-sm text-gray-900 uppercase tracking-wider mb-3">
+              KATEGORI JARAK LARIAN &amp; HAK PELARI
+            </h3>
+            <div id="distanceCategoriesContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"></div>
+
+            <div id="ageGenderSection" class="pt-6 border-t border-gray-200">
+              <div class="flex items-center justify-between mb-4">
+                <h3 id="uiAgeGenderTitle" class="font-display font-bold text-sm text-gray-900 uppercase tracking-wider flex items-center gap-2">
+                  <i class="fa-solid fa-users text-accent"></i>
+                  <span>KATEGORI JANTINA &amp; UMUR</span>
+                </h3>
+                <button type="button" onclick="openEditModal('tab-tentang')" class="admin-only hidden text-xs font-bold text-accent hover:underline cursor-pointer">
+                  <i class="fa-solid fa-plus"></i> Tambah / Padam Umur
+                </button>
+              </div>
+              <div id="ageGenderDisplayGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="border border-blue-200 bg-blue-50/40 rounded-xl p-4">
+                  <div class="flex items-center gap-2 mb-3">
+                    <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs">
+                      <i class="fa-solid fa-mars"></i>
+                    </span>
+                    <span class="font-display font-extrabold text-xs text-blue-900 uppercase tracking-wider">
+                      KATEGORI LELAKI
+                    </span>
+                  </div>
+                  <ul id="maleAgeList" class="space-y-2 text-xs sm:text-sm text-gray-700"></ul>
+                </div>
+
+                <div class="border border-orange-200 bg-orange-50/40 rounded-xl p-4">
+                  <div class="flex items-center gap-2 mb-3">
+                    <span class="w-7 h-7 rounded-lg bg-accent text-white flex items-center justify-center text-xs">
+                      <i class="fa-solid fa-venus"></i>
+                    </span>
+                    <span class="font-display font-extrabold text-xs text-orange-900 uppercase tracking-wider">
+                      KATEGORI PEREMPUAN
+                    </span>
+                  </div>
+                  <ul id="femaleAgeList" class="space-y-2 text-xs sm:text-sm text-gray-700"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="font-display font-black text-lg text-gray-900 uppercase tracking-wide flex items-center gap-2">
+                  <i class="fa-solid fa-box-open text-accent"></i>
+                  <span id="uiRacePackTitle">PENGAMBILAN PEK LARIAN</span>
+                </h2>
+                <button type="button" onclick="openEditModal('tab-tentang')" class="admin-only hidden text-xs font-bold text-accent hover:underline cursor-pointer">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+              </div>
+              <p id="displayRacePack" class="text-sm text-gray-700 leading-relaxed whitespace-pre-line">-</p>
+            </div>
+
+            <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h2 class="font-display font-black text-lg text-gray-900 uppercase tracking-wide flex items-center gap-2">
+                    <i class="fa-solid fa-hourglass-half text-accent"></i>
+                    <span id="uiRegEndsTitle">PENDAFTARAN TAMAT PADA</span>
+                  </h2>
+                  <button type="button" onclick="openEditModal('tab-utama')" class="admin-only hidden text-xs font-bold text-accent hover:underline cursor-pointer">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 my-3 text-center">
+                  <div class="bg-orange-50 border border-orange-200 rounded-xl py-2.5 px-1">
+                    <div id="mainCdDays" class="font-display font-black text-xl sm:text-2xl text-accent leading-none">00</div>
+                    <div class="text-[10px] font-bold text-gray-600 uppercase mt-1">Hari</div>
+                  </div>
+                  <div class="bg-gray-50 border border-gray-200 rounded-xl py-2.5 px-1">
+                    <div id="mainCdHours" class="font-display font-black text-xl sm:text-2xl text-gray-900 leading-none">00</div>
+                    <div class="text-[10px] font-bold text-gray-600 uppercase mt-1">Jam</div>
+                  </div>
+                  <div class="bg-gray-50 border border-gray-200 rounded-xl py-2.5 px-1">
+                    <div id="mainCdMins" class="font-display font-black text-xl sm:text-2xl text-gray-900 leading-none">00</div>
+                    <div class="text-[10px] font-bold text-gray-600 uppercase mt-1">Minit</div>
+                  </div>
+                  <div class="bg-orange-50 border border-orange-200 rounded-xl py-2.5 px-1">
+                    <div id="mainCdSecs" class="font-display font-black text-xl sm:text-2xl text-accent leading-none">00</div>
+                    <div class="text-[10px] font-bold text-gray-600 uppercase mt-1">Saat</div>
+                  </div>
+                </div>
+
+                <p id="displayRegEndsBigDate" class="text-xs font-bold text-gray-700">-</p>
+                <p id="uiRegEndsNote" class="text-xs text-gray-500 mt-1">
+                  Pastikan pendaftaran diselesaikan sebelum tarikh tutup atau slot habis dijual.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gray-100">
+                <span id="displayRegStatusNote" class="text-xs font-semibold text-gray-600">Status Pendaftaran: Dibuka Secara Rasmi</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SUAPAN POSTER MENEGAK DINAMIK -->
+      <section class="py-10 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+
+          <div class="admin-only hidden mb-8 bg-emerald-50 border-2 border-dashed border-emerald-300 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display font-extrabold text-sm text-emerald-900 uppercase">
+                <i class="fa-solid fa-layer-group mr-1.5"></i> Pengurusan Kategori Poster
+              </h3>
+              <p class="text-xs text-emerald-700 mt-0.5">
+                Anda boleh tambah kategori baharu, edit nama/ikon/ayat/URL, susun semula atau padam kategori di bawah.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openCategoryModal()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition uppercase cursor-pointer">
+                <i class="fa-solid fa-plus"></i> Tambah Kategori Poster
+              </button>
+              <button type="button" onclick="openEditModal('tab-seksyen')" class="inline-flex items-center gap-1.5 bg-white hover:bg-gray-100 border border-emerald-300 text-emerald-800 font-display font-bold text-xs px-4 py-2.5 rounded-xl transition uppercase cursor-pointer">
+                <i class="fa-solid fa-list"></i> Urus Semua Kategori
+              </button>
+            </div>
+          </div>
+
+          <div id="verticalPosterFeed" class="space-y-12"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== KAKI HALAMAN GELAP (#1E1E1E) ==================== -->
+  <footer id="main-footer" class="bg-darkfooter text-gray-300 pt-12 pb-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-end mb-4 admin-only hidden">
+        <button onclick="openEditModal('tab-jenama')" type="button" class="text-xs font-bold bg-gray-800 hover:bg-accent text-white px-3 py-1.5 rounded-lg transition cursor-pointer">
+          <i class="fa-solid fa-pen mr-1"></i> Sunting Kaki Halaman, Logo &amp; Navigasi Footer
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-gray-700">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div id="footerLogoSlot" class="flex items-center justify-center shrink-0">
+              <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-white">
+                <i class="fa-solid fa-person-running"></i>
+              </div>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-display font-black text-xl tracking-tight leading-none">
+                <span id="uiFooterBrand1" style="color: #FFFFFF;">BANGGI</span> <span id="uiFooterBrand2" style="color: #F37021;">FUN</span> <span id="uiFooterBrand3" style="color: #38BDF8;">RUN</span>
+              </span>
+              <span id="uiFooterBrandSubtext" class="text-[11px] font-medium text-gray-400 mt-1">
+                Powered By YBMM
+              </span>
+            </div>
+          </div>
+          <p id="uiFooterDesc" class="text-sm text-gray-400 max-w-md leading-relaxed">
+            Acara larian komuniti dan santai Banggi Fun Run. Nikmati pengalaman larian yang menyeronokkan bersama keluarga, rakan-rakan, dan komuniti setempat.
+          </p>
+          <div class="flex items-center gap-3 mt-4">
+            <a id="uiSocialFb" href="#top" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-accent text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a id="uiSocialTt" href="#top" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-accent text-white flex items-center justify-center transition"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 id="uiFooterNavTitle" class="font-display font-bold text-xs text-white uppercase tracking-wider">NAVIGASI</h3>
+            <button onclick="openEditModal('tab-jenama')" type="button" class="admin-only hidden text-[11px] text-accent hover:underline cursor-pointer">
+              <i class="fa-solid fa-pen"></i> Edit
+            </button>
+          </div>
+          <ul id="uiFooterNavList" class="space-y-2 text-sm text-gray-400"></ul>
+        </div>
+
+        <div>
+          <h3 id="uiFooterContactTitle" class="font-display font-bold text-xs text-white uppercase tracking-wider mb-3">HUBUNGI KAMI</h3>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><i class="fa-regular fa-envelope text-accent mr-2"></i> <span id="uiFooterEmail">sokongan@banggifunrun.my</span></li>
+            <li><i class="fa-solid fa-location-dot text-accent mr-2"></i> <span id="uiFooterAddress">Malaysia</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Baris Bawah Footer: Kiri Hak Cipta | Kanan "Organised By :" + Hanya Logo Sahaja (Pembayang "Log Masuk Admin") -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
+        <p id="uiFooterCopyright">&copy; 2027 BANGGI FUN RUN. Hak Cipta Terpelihara.</p>
+
+        <div class="inline-flex items-center gap-2.5">
+          <span id="uiOrganisedByLabel" class="font-medium text-gray-400 select-none">Organised By :</span>
+          <button id="btnFooterAdminTrigger" type="button" title="Log Masuk Admin" aria-label="Log Masuk Admin" class="relative group inline-flex items-center cursor-pointer focus:outline-none">
+            <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-9 right-0 bg-gray-900 text-white text-[10px] font-display font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow-lg border border-gray-700 whitespace-nowrap">
+              <i class="fa-solid fa-lock text-accent mr-1"></i> Log Masuk Admin
+            </span>
+            <span id="organiserLogoSlot" class="inline-flex items-center">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-gray-700 bg-gray-800/70 text-xs font-semibold text-gray-200">
+                <i class="fa-solid fa-building-shield text-accent"></i> Penganjur Acara
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: LOG MASUK ADMIN ==================== -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+        <h3 class="font-display font-extrabold text-lg text-gray-900 uppercase">
+          <i class="fa-solid fa-lock text-accent mr-2"></i> Log Masuk Admin
+        </h3>
+        <button type="button" onclick="closeModal('loginModal')" class="text-gray-400 hover:text-gray-700 text-lg cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label for="adminPasswordInput" class="block text-xs font-bold text-gray-600 uppercase mb-1.5">Kata Laluan Pentadbir</label>
+          <input id="adminPasswordInput" type="password" required placeholder="Log Masuk Admin — Masukkan kata laluan..." class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:border-accent text-sm" />
+        </div>
+        <p id="loginErrorMsg" class="hidden text-xs font-semibold text-red-600"></p>
+        <button id="btnSubmitLogin" type="submit" class="w-full bg-accent hover:bg-accent-dark text-white font-display font-bold text-sm py-3 rounded-xl transition uppercase cursor-pointer">
+          Log Masuk Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: SUNTING SEMUA KANDUNGAN LAMAN (BERTAB) ==================== -->
+  <div id="editInfoModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+        <h3 class="font-display font-extrabold text-lg text-gray-900 uppercase">
+          <i class="fa-solid fa-pen-to-square text-accent mr-2"></i> Sunting Kandungan &amp; Tetapan Laman Web
+        </h3>
+        <button type="button" onclick="closeModal('editInfoModal')" class="text-gray-400 hover:text-gray-700 text-lg cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 px-6 pt-3 pb-2 bg-gray-50 border-b border-gray-200 text-xs font-display font-bold uppercase">
+        <button type="button" data-tab-btn="tab-utama" onclick="switchEditTab('tab-utama')" class="edit-tab-btn px-3 py-2 rounded-lg transition cursor-pointer">
+          1. Maklumat Acara
+        </button>
+        <button type="button" data-tab-btn="tab-tentang" onclick="switchEditTab('tab-tentang')" class="edit-tab-btn px-3 py-2 rounded-lg transition cursor-pointer">
+          2. Jarak, Umur &amp; Tentang
+        </button>
+        <button type="button" data-tab-btn="tab-jenama" onclick="switchEditTab('tab-jenama')" class="edit-tab-btn px-3 py-2 rounded-lg transition cursor-pointer">
+          3. Logo, Subteks, Menu &amp; Footer
+        </button>
+        <button type="button" data-tab-btn="tab-seksyen" onclick="switchEditTab('tab-seksyen')" class="edit-tab-btn px-3 py-2 rounded-lg transition cursor-pointer">
+          4. Urus Kategori Poster
+        </button>
+        <button type="button" data-tab-btn="tab-keselamatan" onclick="switchEditTab('tab-keselamatan')" class="edit-tab-btn px-3 py-2 rounded-lg transition cursor-pointer">
+          5. Kata Laluan
+        </button>
+      </div>
+
+      <form id="editEventInfoForm" class="flex-1 overflow-y-auto p-6 text-sm space-y-5">
+
+        <!-- TAB 1: MAKLUMAT UTAMA ACARA -->
+        <div id="tab-utama" class="edit-tab-panel space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Tajuk Besar Acara (Sama dengan TITLE di Sheets)</label>
+              <input id="inpTitle" type="text" required class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Teks Lencana Hero</label>
+              <input id="inpHeroBadge" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Tajuk Kotak Info</label>
+              <input id="inpInfoBoxTitle" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Label Tarikh</label>
+              <input id="inpLabelDate" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Label Masa</label>
+              <input id="inpLabelTime" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Tarikh (Paparan)</label>
+              <input id="inpDateText" type="text" required class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Masa (Paparan)</label>
+              <input id="inpTimeText" type="text" required class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Label Lokasi</label>
+              <input id="inpLabelLocation" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Lokasi Acara</label>
+              <input id="inpLocationText" type="text" required class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Status Pendaftaran</label>
+              <select id="inpRegStatus" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent bg-white">
+                <option value="OPEN">DIBUKA</option>
+                <option value="CLOSED">DITUTUP</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Pautan Butang Daftar (URL atau #register-info)</label>
+              <input id="inpRegUrl" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Lencana Dibuka</label>
+              <input id="inpStatusOpenText" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Lencana Ditutup</label>
+              <input id="inpStatusClosedText" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Teks Butang Daftar</label>
+              <input id="inpRegOpenBtnText" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Teks Butang Tutup</label>
+              <input id="inpRegClosedBtnText" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Teks Pautan Kalendar</label>
+              <input id="inpCalendarLinkText" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Tajuk Tamat Pendaftaran</label>
+              <input id="inpRegEndsTitle" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-orange-50/50 p-3.5 rounded-xl border border-orange-200">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Tarikh &amp; Masa Tutup (Countdown)</label>
+              <input id="inpRegEndsAt" type="datetime-local" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Kalendar Acara Mula</label>
+              <input id="inpCalStart" type="datetime-local" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Kalendar Acara Tamat</label>
+              <input id="inpCalEnd" type="datetime-local" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Tajuk Popup Daftar</label>
+              <input id="inpRegPopupTitle" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Mesej Popup Daftar</label>
+              <input id="inpRegPopupBody" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: JARAK LARIAN (1-3), JANTINA & UMUR, TENTANG ACARA -->
+        <div id="tab-tentang" class="edit-tab-panel hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Tajuk Seksyen Tentang</label>
+              <input id="inpAboutSectionTitle" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Sub-tajuk Jarak Larian</label>
+              <input id="inpCategoriesTitle" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Penerangan Acara</label>
+            <textarea id="inpAboutText" rows="3" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent"></textarea>
+          </div>
+
+          <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h4 class="font-display font-bold text-xs text-gray-900 uppercase">Kategori Jarak Larian (1, 2 atau 3 Kategori)</h4>
+                <p class="text-[11px] text-gray-500">Pilih bilangan kategori jarak yang ingin dipaparkan di laman web.</p>
+              </div>
+              <select id="inpDistanceCount" class="px-3 py-1.5 border border-gray-300 rounded-lg bg-white text-xs font-bold text-gray-800 focus:outline-none focus:border-accent">
+                <option value="1">1 Kategori Jarak</option>
+                <option value="2">2 Kategori Jarak</option>
+                <option value="3">3 Kategori Jarak</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div id="distEditorBox_0" class="bg-white p-3 rounded-lg border border-gray-200 space-y-2">
+                <label class="block text-[11px] font-bold text-accent uppercase">Jarak 1 (Nama)</label>
+                <input id="inpDistName_0" type="text" class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs" />
+                <label class="block text-[11px] font-bold text-gray-600 uppercase">Hak Pelari Jarak 1</label>
+                <textarea id="inpDistDesc_0" rows="3" class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs"></textarea>
+              </div>
+
+              <div id="distEditorBox_1" class="bg-white p-3 rounded-lg border border-gray-200 space-y-2">
+                <label class="block text-[11px] font-bold text-gray-900 uppercase">Jarak 2 (Nama)</label>
+                <input id="inpDistName_1" type="text" class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs" />
+                <label class="block text-[11px] font-bold text-gray-600 uppercase">Hak Pelari Jarak 2</label>
+                <textarea id="inpDistDesc_1" rows="3" class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs"></textarea>
+              </div>
+
+              <div id="distEditorBox_2" class="bg-white p-3 rounded-lg border border-gray-200 space-y-2">
+                <label class="block text-[11px] font-bold text-accent-dark uppercase">Jarak 3 (Nama)</label>
+                <input id="inpDistName_2" type="text" class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs" />
+                <label class="block text-[11px] font-bold text-gray-600 uppercase">Hak Pelari Jarak 3</label>
+                <textarea id="inpDistDesc_2" rows="3" class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="font-display font-bold text-xs text-gray-900 uppercase">Kategori Jantina (Lelaki / Perempuan Sahaja) &amp; Umur</h4>
+                <p class="text-[11px] text-gray-500">Tambah atau padam kategori umur mengikut jantina Lelaki atau Perempuan.</p>
+              </div>
+              <button type="button" id="btnAddAgeGenderRow" class="inline-flex items-center gap-1 bg-accent hover:bg-accent-dark text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                <i class="fa-solid fa-plus"></i> Tambah Kategori Umur
+              </button>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 uppercase mb-1">Tajuk Seksyen Jantina &amp; Umur</label>
+              <input id="inpAgeGenderTitle" type="text" class="w-full px-3 py-1.5 border border-gray-300 rounded-lg bg-white text-xs" />
+            </div>
+
+            <div id="ageGenderEditorList" class="space-y-2"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Tajuk Kotak Pek Larian</label>
+              <input id="inpRacePackTitle" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent mb-2" />
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Maklumat Pengambilan Pek Larian</label>
+              <textarea id="inpRacePack" rows="3" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent"></textarea>
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs font-bold text-gray-600 uppercase">Nota Tarikh Tutup</label>
+              <textarea id="inpRegEndsNote" rows="2" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent"></textarea>
+              <label class="block text-xs font-bold text-gray-600 uppercase">Nota Status Dibuka</label>
+              <input id="inpRegStatusOpenNote" type="text" class="w-full px-3.5 py-1.5 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+              <label class="block text-xs font-bold text-gray-600 uppercase">Nota Status Ditutup</label>
+              <input id="inpRegStatusClosedNote" type="text" class="w-full px-3.5 py-1.5 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: LOGO, TAJUK 3 WARNA, SUBTEKS, MENU NAVBAR & FOOTER -->
+        <div id="tab-jenama" class="edit-tab-panel hidden space-y-5">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+              <h4 class="font-display font-bold text-xs text-gray-900 uppercase">Ikon / Logo Navbar (PNG Lutsinar)</h4>
+              <div id="previewNavbarLogoBox" class="checker-bg h-20 rounded-lg border border-gray-300 flex items-center justify-center p-2 overflow-hidden">
+                <span class="text-xs text-gray-500">Tiada logo dimuat naik (guna ikon lalai)</span>
+              </div>
+              <input id="inpNavbarLogoFile" type="file" accept="image/png,image/webp,image/*" class="hidden" />
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btnUploadNavbarLogo" class="bg-accent hover:bg-accent-dark text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer flex items-center gap-1.5">
+                  <i class="fa-solid fa-upload"></i> Muat Naik PNG
+                </button>
+                <button type="button" id="btnDeleteNavbarLogo" class="hidden bg-red-100 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer transition">
+                  <i class="fa-solid fa-trash-can"></i> Padam Logo
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+              <h4 class="font-display font-bold text-xs text-gray-900 uppercase">Logo Penganjur (Organised By : &amp; Log Masuk Admin)</h4>
+              <div id="previewOrganiserLogoBox" class="checker-bg h-20 rounded-lg border border-gray-300 flex items-center justify-center p-2 overflow-hidden">
+                <span class="text-xs text-gray-500">Tiada logo penganjur dimuat naik</span>
+              </div>
+              <input id="inpOrganiserLogoFile" type="file" accept="image/png,image/webp,image/*" class="hidden" />
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btnUploadOrganiserLogo" class="bg-gray-900 hover:bg-accent text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer flex items-center gap-1.5">
+                  <i class="fa-solid fa-upload"></i> Muat Naik Logo
+                </button>
+                <button type="button" id="btnDeleteOrganiserLogo" class="hidden bg-red-100 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer transition">
+                  <i class="fa-solid fa-trash-can"></i> Padam Logo
+                </button>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600 uppercase mb-1">Teks Label Penganjur</label>
+                <input id="inpOrganisedByLabel" type="text" class="w-full px-3 py-1.5 border border-gray-300 rounded-lg bg-white text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-orange-50/60 border border-orange-200 rounded-xl p-4 space-y-3">
+            <h4 class="font-display font-bold text-xs text-gray-900 uppercase">Tajuk Jenama Navbar (3 Warna) &amp; Subteks</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-white p-3 rounded-lg border border-gray-200 space-y-2">
+                <label class="block text-[11px] font-bold text-gray-600 uppercase">Bahagian 1 (Teks &amp; Warna)</label>
+                <div class="flex items-center gap-2">
+                  <input id="inpBrandPart1" type="text" class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-sm font-bold" />
+                  <input id="inpBrandColor1" type="color" class="w-10 h-9 p-0.5 border border-gray-300 rounded cursor-pointer" />
+                </div>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-gray-200 space-y-2">
+                <label class="block text-[11px] font-bold text-gray-600 uppercase">Bahagian 2 (Teks &amp; Warna)</label>
+                <div class="flex items-center gap-2">
+                  <input id="inpBrandPart2" type="text" class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-sm font-bold" />
+                  <input id="inpBrandColor2" type="color" class="w-10 h-9 p-0.5 border border-gray-300 rounded cursor-pointer" />
+                </div>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-gray-200 space-y-2">
+                <label class="block text-[11px] font-bold text-gray-600 uppercase">Bahagian 3 (Teks &amp; Warna)</label>
+                <div class="flex items-center gap-2">
+                  <input id="inpBrandPart3" type="text" class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-sm font-bold" />
+                  <input id="inpBrandColor3" type="color" class="w-10 h-9 p-0.5 border border-gray-300 rounded cursor-pointer" />
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 uppercase mb-1">Subteks di Bawah Tajuk Jenama (cth: Powered By YBMM)</label>
+              <input id="inpBrandSubtext" type="text" placeholder="cth: Powered By YBMM (biarkan kosong jika tidak mahu papar)" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg bg-white text-xs font-medium" />
+            </div>
+          </div>
+
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-2">
+            <h4 class="font-display font-bold text-xs text-blue-900 uppercase flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-info text-blue-600"></i> Panduan Seksyen Tersedia (Untuk Menu Navbar &amp; Navigasi Footer)
+            </h4>
+            <p class="text-[11px] text-blue-800">
+              Gunakan dropdown <strong>"Pilih Seksyen Pantas"</strong> pada setiap baris di bawah, atau salin kod seksyen berikut:
+            </p>
+            <div id="sectionGuideChips" class="flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+
+          <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="font-display font-bold text-xs text-gray-900 uppercase">Menu Navigasi Atas (Navbar)</h4>
+                <p class="text-[11px] text-gray-500">Menu bermula dari kanan dan menganjak ke kiri apabila ditambah.</p>
+              </div>
+              <button type="button" id="btnAddNavbarMenuRow" class="inline-flex items-center gap-1 bg-accent hover:bg-accent-dark text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                <i class="fa-solid fa-plus"></i> Tambah Menu Navbar
+              </button>
+            </div>
+            <div id="navbarMenuEditorList" class="space-y-2"></div>
+          </div>
+
+          <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="font-display font-bold text-xs text-gray-900 uppercase">Pautan Navigasi Kaki Halaman (Footer)</h4>
+                <p class="text-[11px] text-gray-500">Pilih seksyen pantas atau taip URL luar (cth: https://...).</p>
+              </div>
+              <button type="button" id="btnAddFooterNavRow" class="inline-flex items-center gap-1 bg-accent hover:bg-accent-dark text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                <i class="fa-solid fa-plus"></i> Tambah Pautan
+              </button>
+            </div>
+            <div id="footerNavEditorList" class="space-y-2"></div>
+          </div>
+
+          <div class="pt-3 border-t border-gray-200 space-y-3">
+            <h4 class="font-display font-bold text-xs text-accent uppercase">Maklumat Lain Kaki Halaman (Footer)</h4>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Penerangan Kaki Halaman</label>
+              <textarea id="inpFooterDesc" rows="2" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Tajuk Lajur Navigasi</label>
+                <input id="inpFooterNavTitle" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Tajuk Lajur Hubungi</label>
+                <input id="inpFooterContactTitle" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">E-mel Rasmi</label>
+                <input id="inpFooterEmail" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Alamat / Bandar</label>
+                <input id="inpFooterAddress" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Pautan Facebook</label>
+                <input id="inpSocialFb" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Pautan TikTok</label>
+                <input id="inpSocialTt" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Teks Hak Cipta</label>
+              <input id="inpFooterCopyright" type="text" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: URUS KATEGORI POSTER -->
+        <div id="tab-seksyen" class="edit-tab-panel hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-200">
+            <div>
+              <h4 class="font-display font-bold text-sm text-gray-900 uppercase">Senarai Kategori Poster</h4>
+              <p class="text-xs text-gray-500">Tambah kategori baharu, tukar nama/ikon/ayat/URL, ubah urutan atau padam kategori.</p>
+            </div>
+            <button type="button" onclick="openCategoryModal()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer">
+              <i class="fa-solid fa-plus"></i> Tambah Kategori Baharu
+            </button>
+          </div>
+          <div id="posterCategoriesManagerList" class="space-y-2"></div>
+        </div>
+
+        <!-- TAB 5: TUKAR KATA LALUAN PENTADBIR -->
+        <div id="tab-keselamatan" class="edit-tab-panel hidden space-y-4">
+          <div class="bg-orange-50 border border-orange-200 rounded-xl p-4 space-y-3">
+            <h4 class="font-display font-bold text-sm text-gray-900 uppercase">Tukar Kata Laluan Pentadbir</h4>
+            <p class="text-xs text-gray-600">Kata laluan baharu akan disimpan dengan selamat di Google Apps Script Properties.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Kata Laluan Baharu</label>
+                <input id="inpNewAdminPwd" type="password" placeholder="Minimum 4 aksara" class="w-full px-3.5 py-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-accent" />
+              </div>
+              <div class="flex items-end">
+                <button id="btnChangeAdminPwd" type="button" class="w-full bg-gray-900 hover:bg-accent text-white font-display font-bold text-xs py-2.5 px-4 rounded-lg transition uppercase cursor-pointer">
+                  <i class="fa-solid fa-key mr-1"></i> Kemas Kini Kata Laluan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-gray-200 flex items-center justify-end gap-3 sticky bottom-0 bg-white">
+          <button type="button" onclick="closeModal('editInfoModal')" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 cursor-pointer">
+            Tutup
+          </button>
+          <button id="btnSaveEventInfo" type="submit" class="px-6 py-2.5 rounded-lg bg-accent hover:bg-accent-dark text-white font-display font-bold uppercase tracking-wide cursor-pointer flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Semua Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: TAMBAH / SUNTING KATEGORI POSTER ==================== -->
+  <div id="categoryModal" class="hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+        <h3 id="catModalTitle" class="font-display font-extrabold text-lg text-gray-900 uppercase">
+          Tambah Kategori Poster
+        </h3>
+        <button type="button" onclick="closeModal('categoryModal')" class="text-gray-400 hover:text-gray-700 text-lg cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="categoryForm" class="space-y-4 text-sm">
+        <input type="hidden" id="catEditKey" value="" />
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Nama Kategori Poster</label>
+          <input id="catInputTitle" type="text" required placeholder="cth: E-SIJIL" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Pilih Ikon Seksyen</label>
+          <select id="catInputIcon" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-white focus:outline-none focus:border-accent">
+            <option value="fa-tags">Tiket / Promosi</option>
+            <option value="fa-ranking-star">Podium / Hadiah</option>
+            <option value="fa-handshake">Rakan / Penaja</option>
+            <option value="fa-gift">Hak Pelari / Cenderahati</option>
+            <option value="fa-shirt">Jersi / Saiz</option>
+            <option value="fa-medal">Pingat Penamat</option>
+            <option value="fa-id-card">Nombor Bib</option>
+            <option value="fa-trophy">Trofi Kemenangan</option>
+            <option value="fa-list-check">Atur Cara Acara</option>
+            <option value="fa-map-location-dot">Peta Laluan</option>
+            <option value="fa-clipboard-list">Peraturan &amp; Garis Panduan</option>
+            <option value="fa-square-poll-vertical">Keputusan Rasmi</option>
+            <option value="fa-certificate">e-Sijil / Sijil</option>
+            <option value="fa-users-gear">Team Crew / Pasukan</option>
+            <option value="fa-camera">Galeri / Foto</option>
+            <option value="fa-bullhorn">Pengumuman</option>
+            <option value="fa-star">Istimewa</option>
+            <option value="fa-circle-info">Maklumat Tambahan</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Ayat / Penerangan Kategori (Pilihan)</label>
+          <textarea id="catInputDesc" rows="3" placeholder="Masukkan penerangan atau arahan ringkas untuk kategori ini..." class="w-full px-3.5 py-2 border border-gray-300 rounded-xl focus:outline-none focus:border-accent"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Pautan URL (Pilihan)</label>
+            <input id="catInputUrl" type="text" placeholder="https://..." class="w-full px-3.5 py-2 border border-gray-300 rounded-xl focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Teks Butang URL (Pilihan)</label>
+            <input id="catInputUrlText" type="text" placeholder="cth: Muat Turun e-Sijil" class="w-full px-3.5 py-2 border border-gray-300 rounded-xl focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+
+        <button id="btnSaveCategory" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm py-3 rounded-xl transition uppercase cursor-pointer">
+          Simpan Kategori
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: POPUP INFO PENDAFTARAN ==================== -->
+  <div id="infoPopupModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl text-center">
+      <div class="w-14 h-14 bg-accent-light text-accent rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+        <i id="infoPopupIcon" class="fa-solid fa-ticket"></i>
+      </div>
+      <h3 id="infoPopupTitle" class="font-display font-extrabold text-xl text-gray-900 uppercase mb-2">Pendaftaran Acara</h3>
+      <p id="infoPopupBody" class="text-sm text-gray-600 leading-relaxed mb-5"></p>
+      <button type="button" onclick="closeModal('infoPopupModal')" class="w-full bg-gray-900 hover:bg-accent text-white font-display font-bold text-sm py-3 rounded-xl transition uppercase cursor-pointer">
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== NOTIFIKASI TOAST ==================== -->
+  <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-gray-900 text-white px-4 py-3 rounded-xl shadow-xl border-l-4 border-accent flex items-center gap-3 text-sm">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-accent"></i>
+    <span id="toastMessage">Berjaya!</span>
+  </div>
+
+  <!-- ==================== PENGATURCARAAN JAVASCRIPT (GITHUB PAGES + GAS FETCH API) ==================== -->
+  <script>
+    // =========================================================================
+    // TAMPAL URL WEB APP GOOGLE APPS SCRIPT ANDA DI SINI (BERAKHIR DENGAN /exec)
+    // =========================================================================
+    const GAS_API_URL = https://script.google.com/macros/s/AKfycbyNURTkjMNB49XrAVuHT7MFrawCNV06aFRKir1hqwAa2sGAz6U71aNKdT9qFupw7tIr/exec;
+
+    let appState = {
+      isAdmin: false,
+      adminPassword: '',
+      eventInfo: {},
+      distanceCategories: [],
+      ageGenderCategories: [],
+      posterCategories: [],
+      uiConfig: {},
+      posters: {}
+    };
+
+    let countdownTimerId = null;
+
+    /**
+     * Penghubung API Google Apps Script menggunakan fetch() (serasi sepenuhnya dengan GitHub Pages & Facebook App)
+     */
+    async function callGAS(fnName, ...args) {
+      if (!GAS_API_URL || GAS_API_URL.indexOf('TAMPAL_URL') !== -1) {
+        throw new Error('URL API Google Apps Script belum ditetapkan dalam index.html.');
+      }
+
+      if (fnName === 'getEventData') {
+        const resp = await fetch(GAS_API_URL + '?action=getEventData&t=' + Date.now(), {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        if (!resp.ok) {
+          throw new Error('Gagal berhubung dengan pelayan (HTTP ' + resp.status + ')');
+        }
+        const data = await resp.json();
+        if (!data.success) {
+          throw new Error(data.message || 'Gagal memuatkan data.');
+        }
+        return data;
+      }
+
+      let bodyPayload = {};
+      if (fnName === 'verifyAdminPassword') {
+        bodyPayload = { action: 'verifyAdminPassword', password: args[0] };
+      } else if (fnName === 'changeAdminPassword') {
+        bodyPayload = { action: 'changeAdminPassword', currentPassword: args[0], newPassword: args[1] };
+      } else if (fnName === 'saveEventData') {
+        bodyPayload = { action: 'saveEventData', payload: args[0], password: args[1] };
+      } else if (fnName === 'uploadBrandLogo') {
+        bodyPayload = { action: 'uploadBrandLogo', logoType: args[0], fileName: args[1], mimeType: args[2], base64Data: args[3], password: args[4] };
+      } else if (fnName === 'deleteBrandLogo') {
+        bodyPayload = { action: 'deleteBrandLogo', logoType: args[0], password: args[1] };
+      } else if (fnName === 'savePosterCategories') {
+        bodyPayload = { action: 'savePosterCategories', categoriesList: args[0], password: args[1] };
+      } else if (fnName === 'deletePosterCategory') {
+        bodyPayload = { action: 'deletePosterCategory', categoryKey: args[0], password: args[1] };
+      } else if (fnName === 'uploadImageToDrive') {
+        bodyPayload = { action: 'uploadImageToDrive', sectionKey: args[0], fileName: args[1], mimeType: args[2], base64Data: args[3], password: args[4] };
+      } else if (fnName === 'deleteOrReorderImage') {
+        bodyPayload = { action: 'deleteOrReorderImage', sectionKey: args[0], imageAction: args[1], index: args[2], password: args[3] };
+      } else {
+        throw new Error('Fungsi API tidak disokong: ' + fnName);
+      }
+
+      // Guna text/plain supaya pelayar tidak menghantar CORS OPTIONS preflight yang disekat oleh Google Apps Script
+      const resp = await fetch(GAS_API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(bodyPayload)
+      });
+
+      if (!resp.ok) {
+        throw new Error('Gagal menghubungi pelayan (HTTP ' + resp.status + ')');
+      }
+
+      const data = await resp.json();
+      if (!data.success && fnName !== 'verifyAdminPassword') {
+        throw new Error(data.message || 'Operasi gagal.');
+      }
+      return data;
+    }
+
+    function parseLocalDateTime(val) {
+      if (!val) return null;
+      const str = String(val).trim();
+      if (!str) return null;
+
+      const m = str.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/);
+      if (m) {
+        return new Date(
+          Number(m[1]),
+          Number(m[2]) - 1,
+          Number(m[3]),
+          Number(m[4]),
+          Number(m[5]),
+          m[6] ? Number(m[6]) : 0
+        );
+      }
+
+      const d = new Date(str);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function toDatetimeLocalValue(val) {
+      if (!val) return '';
+      const str = String(val).trim();
+      const directMatch = str.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+      if (directMatch) {
+        return directMatch[1] + 'T' + directMatch[2];
+      }
+      const d = parseLocalDateTime(str);
+      if (!d) return '';
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      bindGlobalEvents();
+      await fetchAndRenderAll();
+    });
+
+    function bindGlobalEvents() {
+      document.getElementById('btnMobileMenu').addEventListener('click', () => {
+        document.getElementById('mobileMenuDropdown').classList.toggle('hidden');
+      });
+
+      document.getElementById('btnFooterAdminTrigger').addEventListener('click', () => {
+        if (appState.isAdmin) {
+          openEditModal('tab-jenama');
+        } else {
+          document.getElementById('adminPasswordInput').value = '';
+          document.getElementById('loginErrorMsg').classList.add('hidden');
+          openModal('loginModal');
+        }
+      });
+
+      document.getElementById('btnAdminLogout').addEventListener('click', logoutAdmin);
+
+      document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pwd = document.getElementById('adminPasswordInput').value;
+        const btn = document.getElementById('btnSubmitLogin');
+        const errEl = document.getElementById('loginErrorMsg');
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Mengesahkan...';
+        errEl.classList.add('hidden');
+
+        try {
+          const res = await callGAS('verifyAdminPassword', pwd);
+          if (res.success) {
+            appState.isAdmin = true;
+            appState.adminPassword = pwd;
+            closeModal('loginModal');
+            updateAdminUI();
+            renderAllPosters();
+            showToast('Log masuk pentadbir berjaya! Mod CMS aktif.', 'success');
+          } else {
+            errEl.textContent = res.message || 'Kata laluan tidak sah.';
+            errEl.classList.remove('hidden');
+          }
+        } catch (err) {
+          errEl.textContent = 'Ralat pelayan: ' + err.message;
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Log Masuk Admin';
+        }
+      });
+
+      document.getElementById('inpDistanceCount').addEventListener('change', (e) => {
+        toggleDistanceEditorBoxes(Number(e.target.value));
+      });
+
+      document.getElementById('btnAddAgeGenderRow').addEventListener('click', () => {
+        appendAgeGenderEditorRow({ gender: 'Lelaki', ageLabel: '', note: '' });
+      });
+
+      document.getElementById('btnAddNavbarMenuRow').addEventListener('click', () => {
+        appendNavbarMenuEditorRow({ label: '', url: '#top' });
+      });
+
+      document.getElementById('btnAddFooterNavRow').addEventListener('click', () => {
+        appendFooterNavEditorRow({ label: '', url: '#top' });
+      });
+
+      document.getElementById('btnUploadNavbarLogo').addEventListener('click', () => {
+        document.getElementById('inpNavbarLogoFile').click();
+      });
+      document.getElementById('inpNavbarLogoFile').addEventListener('change', async (e) => {
+        if (e.target.files && e.target.files[0]) {
+          await handleBrandLogoUpload('NAVBAR_LOGO', e.target.files[0], 'btnUploadNavbarLogo');
+          e.target.value = '';
+        }
+      });
+      document.getElementById('btnDeleteNavbarLogo').addEventListener('click', async () => {
+        if (confirm('Padam logo Navbar dan kembali ke ikon lalai?')) {
+          await handleBrandLogoDelete('NAVBAR_LOGO', 'btnDeleteNavbarLogo');
+        }
+      });
+
+      document.getElementById('btnUploadOrganiserLogo').addEventListener('click', () => {
+        document.getElementById('inpOrganiserLogoFile').click();
+      });
+      document.getElementById('inpOrganiserLogoFile').addEventListener('change', async (e) => {
+        if (e.target.files && e.target.files[0]) {
+          await handleBrandLogoUpload('ORGANISER_LOGO', e.target.files[0], 'btnUploadOrganiserLogo');
+          e.target.value = '';
+        }
+      });
+      document.getElementById('btnDeleteOrganiserLogo').addEventListener('click', async () => {
+        if (confirm('Padam logo penganjur?')) {
+          await handleBrandLogoDelete('ORGANISER_LOGO', 'btnDeleteOrganiserLogo');
+        }
+      });
+
+      document.getElementById('btnChangeAdminPwd').addEventListener('click', async () => {
+        const newPwd = document.getElementById('inpNewAdminPwd').value.trim();
+        if (newPwd.length < 4) {
+          showToast('Kata laluan baharu mestilah sekurang-kurangnya 4 aksara.', 'error');
+          return;
+        }
+        const btn = document.getElementById('btnChangeAdminPwd');
+        btn.disabled = true;
+        try {
+          const res = await callGAS('changeAdminPassword', appState.adminPassword, newPwd);
+          if (res && res.success) {
+            appState.adminPassword = newPwd;
+            document.getElementById('inpNewAdminPwd').value = '';
+            showToast('Kata laluan pentadbir berjaya ditukar!', 'success');
+          }
+        } catch (err) {
+          showToast('Gagal menukar kata laluan: ' + err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('categoryForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnSaveCategory');
+        const editKey = document.getElementById('catEditKey').value.trim();
+        const title = document.getElementById('catInputTitle').value.trim();
+        const icon = document.getElementById('catInputIcon').value;
+        const description = document.getElementById('catInputDesc').value.trim();
+        const linkUrl = document.getElementById('catInputUrl').value.trim();
+        const linkText = document.getElementById('catInputUrlText').value.trim();
+
+        if (!title) return;
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Menyimpan...';
+
+        const updatedList = appState.posterCategories.map((c) => Object.assign({}, c));
+        if (editKey) {
+          const found = updatedList.find((c) => c.key === editKey);
+          if (found) {
+            found.title = title;
+            found.icon = icon;
+            found.description = description;
+            found.linkUrl = linkUrl;
+            found.linkText = linkText;
+          }
+        } else {
+          const generatedKey = 'CAT_' + Date.now();
+          updatedList.push({
+            key: generatedKey,
+            title: title,
+            icon: icon,
+            description: description,
+            linkUrl: linkUrl,
+            linkText: linkText
+          });
+        }
+
+        try {
+          const res = await callGAS('savePosterCategories', updatedList, appState.adminPassword);
+          if (res && res.success) {
+            applyServerData(res.data);
+            renderAllPosters();
+            renderCategoryManagerList();
+            renderSectionGuideChips();
+            closeModal('categoryModal');
+            showToast(editKey ? 'Kategori poster dikemas kini!' : 'Kategori poster baharu ditambah!', 'success');
+          }
+        } catch (err) {
+          showToast('Gagal menyimpan kategori: ' + err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Simpan Kategori';
+        }
+      });
+
+      document.getElementById('editEventInfoForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnSaveEventInfo');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+
+        const distCount = Number(document.getElementById('inpDistanceCount').value) || 1;
+        const distanceCategoriesPayload = [];
+        for (let i = 0; i < distCount; i++) {
+          distanceCategoriesPayload.push({
+            name: document.getElementById('inpDistName_' + i).value.trim() || ('KATEGORI ' + (i + 1)),
+            desc: document.getElementById('inpDistDesc_' + i).value.trim()
+          });
+        }
+
+        const ageGenderPayload = [];
+        document.querySelectorAll('.age-gender-row').forEach((rowEl) => {
+          const g = rowEl.querySelector('.ag-gender').value;
+          const lbl = rowEl.querySelector('.ag-label').value.trim();
+          const note = rowEl.querySelector('.ag-note').value.trim();
+          if (lbl) {
+            ageGenderPayload.push({
+              gender: g === 'Perempuan' ? 'Perempuan' : 'Lelaki',
+              ageLabel: lbl,
+              note: note
+            });
+          }
+        });
+
+        const navbarMenuPayload = [];
+        document.querySelectorAll('.navbar-menu-row').forEach((rowEl) => {
+          const lbl = rowEl.querySelector('.nm-label').value.trim();
+          const url = rowEl.querySelector('.nm-url').value.trim() || '#top';
+          if (lbl) {
+            navbarMenuPayload.push({ label: lbl, url: url });
+          }
+        });
+
+        const footerNavPayload = [];
+        document.querySelectorAll('.footer-nav-row').forEach((rowEl) => {
+          const lbl = rowEl.querySelector('.fn-label').value.trim();
+          const url = rowEl.querySelector('.fn-url').value.trim() || '#top';
+          if (lbl) {
+            footerNavPayload.push({ label: lbl, url: url });
+          }
+        });
+
+        const regEndsVal = document.getElementById('inpRegEndsAt').value;
+        const calStartVal = document.getElementById('inpCalStart').value;
+        const calEndVal = document.getElementById('inpCalEnd').value;
+
+        const payload = {
+          eventInfo: {
+            title: document.getElementById('inpTitle').value.trim(),
+            dateText: document.getElementById('inpDateText').value.trim(),
+            timeText: document.getElementById('inpTimeText').value.trim(),
+            locationText: document.getElementById('inpLocationText').value.trim(),
+            registrationStatus: document.getElementById('inpRegStatus').value,
+            registrationUrl: document.getElementById('inpRegUrl').value.trim() || '#register-info',
+            registrationEndsAt: regEndsVal,
+            calendarStartIso: calStartVal,
+            calendarEndIso: calEndVal,
+            aboutText: document.getElementById('inpAboutText').value.trim(),
+            racePackCollection: document.getElementById('inpRacePack').value.trim()
+          },
+          distanceCategories: distanceCategoriesPayload,
+          ageGenderCategories: ageGenderPayload,
+          uiConfig: {
+            organisedByLabel: document.getElementById('inpOrganisedByLabel').value.trim() || 'Organised By :',
+            brandPart1: document.getElementById('inpBrandPart1').value.trim() || 'BANGGI',
+            brandPart2: document.getElementById('inpBrandPart2').value.trim() || 'FUN',
+            brandPart3: document.getElementById('inpBrandPart3').value.trim() || 'RUN',
+            brandColor1: document.getElementById('inpBrandColor1').value || '#111827',
+            brandColor2: document.getElementById('inpBrandColor2').value || '#F37021',
+            brandColor3: document.getElementById('inpBrandColor3').value || '#0284C7',
+            brandSubtext: document.getElementById('inpBrandSubtext').value.trim(),
+            navbarLinks: navbarMenuPayload,
+            heroBadge: document.getElementById('inpHeroBadge').value.trim() || 'ACARA LARIAN RASMI',
+            infoBoxTitle: document.getElementById('inpInfoBoxTitle').value.trim() || 'MAKLUMAT ACARA',
+            statusOpenText: document.getElementById('inpStatusOpenText').value.trim() || 'DIBUKA',
+            statusClosedText: document.getElementById('inpStatusClosedText').value.trim() || 'DITUTUP',
+            labelDate: document.getElementById('inpLabelDate').value.trim() || 'TARIKH',
+            labelTime: document.getElementById('inpLabelTime').value.trim() || 'MASA',
+            labelLocation: document.getElementById('inpLabelLocation').value.trim() || 'LOKASI',
+            calendarLinkText: document.getElementById('inpCalendarLinkText').value.trim() || 'Tambah ke kalendar saya',
+            regOpenBtnText: document.getElementById('inpRegOpenBtnText').value.trim() || 'DAFTAR SEKARANG',
+            regClosedBtnText: document.getElementById('inpRegClosedBtnText').value.trim() || 'PENDAFTARAN DITUTUP',
+            regPopupTitle: document.getElementById('inpRegPopupTitle').value.trim() || 'Pendaftaran Banggi Fun Run Dibuka!',
+            regPopupBody: document.getElementById('inpRegPopupBody').value.trim(),
+            aboutSectionTitle: document.getElementById('inpAboutSectionTitle').value.trim() || 'TENTANG ACARA',
+            categoriesTitle: document.getElementById('inpCategoriesTitle').value.trim() || 'KATEGORI JARAK LARIAN & HAK PELARI',
+            ageGenderTitle: document.getElementById('inpAgeGenderTitle').value.trim() || 'KATEGORI JANTINA & UMUR',
+            racePackTitle: document.getElementById('inpRacePackTitle').value.trim() || 'PENGAMBILAN PEK LARIAN',
+            regEndsTitle: document.getElementById('inpRegEndsTitle').value.trim() || 'PENDAFTARAN TAMAT PADA',
+            regEndsNote: document.getElementById('inpRegEndsNote').value.trim(),
+            regStatusOpenNote: document.getElementById('inpRegStatusOpenNote').value.trim(),
+            regStatusClosedNote: document.getElementById('inpRegStatusClosedNote').value.trim(),
+            footerDesc: document.getElementById('inpFooterDesc').value.trim(),
+            footerNavTitle: document.getElementById('inpFooterNavTitle').value.trim() || 'NAVIGASI',
+            footerNavLinks: footerNavPayload,
+            footerContactTitle: document.getElementById('inpFooterContactTitle').value.trim() || 'HUBUNGI KAMI',
+            footerEmail: document.getElementById('inpFooterEmail').value.trim(),
+            footerAddress: document.getElementById('inpFooterAddress').value.trim(),
+            footerCopyright: document.getElementById('inpFooterCopyright').value.trim(),
+            socialFb: document.getElementById('inpSocialFb').value.trim() || '#top',
+            socialTt: document.getElementById('inpSocialTt').value.trim() || '#top'
+          }
+        };
+
+        try {
+          const res = await callGAS('saveEventData', payload, appState.adminPassword);
+          if (res && res.success) {
+            applyServerData(res.data);
+            renderEventAndUi();
+            renderAllPosters();
+            closeModal('editInfoModal');
+            showToast('Semua perubahan berjaya disimpan ke Google Sheets!', 'success');
+          }
+        } catch (err) {
+          showToast('Gagal menyimpan: ' + err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Simpan Semua Perubahan';
+        }
+      });
+    }
+
+    async function handleBrandLogoUpload(logoType, file, btnId) {
+      const btn = document.getElementById(btnId);
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memuat naik...';
+
+      try {
+        const base64Data = await readFileAsBase64(file);
+        const res = await callGAS('uploadBrandLogo', logoType, file.name, file.type || 'image/png', base64Data, appState.adminPassword);
+        if (res && res.success) {
+          applyServerData(res.data);
+          renderEventAndUi();
+          refreshLogoPreviewsInModal();
+          showToast('Logo berjaya dimuat naik!', 'success');
+        }
+      } catch (err) {
+        showToast('Gagal memuat naik logo: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    async function handleBrandLogoDelete(logoType, btnId) {
+      const btn = document.getElementById(btnId);
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+
+      try {
+        const res = await callGAS('deleteBrandLogo', logoType, appState.adminPassword);
+        if (res && res.success) {
+          applyServerData(res.data);
+          renderEventAndUi();
+          refreshLogoPreviewsInModal();
+          showToast('Logo telah dipadam.', 'info');
+        }
+      } catch (err) {
+        showToast('Gagal memadam logo: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    function refreshLogoPreviewsInModal() {
+      const ui = appState.uiConfig || {};
+
+      const navBox = document.getElementById('previewNavbarLogoBox');
+      const btnDelNav = document.getElementById('btnDeleteNavbarLogo');
+      if (ui.navbarLogoUrl) {
+        navBox.innerHTML = `<img src="${ui.navbarLogoUrl}" referrerpolicy="no-referrer" alt="Logo Navbar" class="max-h-16 w-auto object-contain bg-transparent" />`;
+        btnDelNav.classList.remove('hidden');
+      } else {
+        navBox.innerHTML = '<span class="text-xs text-gray-500">Tiada logo dimuat naik (guna ikon lalai)</span>';
+        btnDelNav.classList.add('hidden');
+      }
+
+      const orgBox = document.getElementById('previewOrganiserLogoBox');
+      const btnDelOrg = document.getElementById('btnDeleteOrganiserLogo');
+      if (ui.organiserLogoUrl) {
+        orgBox.innerHTML = `<img src="${ui.organiserLogoUrl}" referrerpolicy="no-referrer" alt="Logo Penganjur" class="max-h-16 w-auto object-contain bg-transparent" />`;
+        btnDelOrg.classList.remove('hidden');
+      } else {
+        orgBox.innerHTML = '<span class="text-xs text-gray-500">Tiada logo penganjur dimuat naik</span>';
+        btnDelOrg.classList.add('hidden');
+      }
+    }
+
+    function applyServerData(data) {
+      appState.eventInfo = data.eventInfo || {};
+      appState.distanceCategories = data.distanceCategories || [];
+      appState.ageGenderCategories = data.ageGenderCategories || [];
+      appState.posterCategories = data.posterCategories || [];
+      appState.uiConfig = data.uiConfig || {};
+      appState.posters = data.posters || {};
+    }
+
+    async function fetchAndRenderAll() {
+      if (!GAS_API_URL || GAS_API_URL.indexOf('TAMPAL_URL') !== -1) {
+        document.getElementById('initialSkeleton').classList.add('hidden');
+        document.getElementById('apiConfigWarning').classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const res = await callGAS('getEventData');
+        if (res && res.success) {
+          applyServerData(res.data);
+          renderEventAndUi();
+          renderAllPosters();
+          updateAdminUI();
+          document.getElementById('initialSkeleton').classList.add('hidden');
+          document.getElementById('eventMainContainer').classList.remove('hidden');
+        }
+      } catch (err) {
+        showToast('Gagal memuatkan data acara: ' + err.message, 'error');
+      }
+    }
+
+    function logoutAdmin() {
+      appState.isAdmin = false;
+      appState.adminPassword = '';
+      updateAdminUI();
+      renderEventAndUi();
+      renderAllPosters();
+      showToast('Anda telah log keluar daripada Mod Pentadbir.', 'info');
+    }
+
+    function updateAdminUI() {
+      const toolbar = document.getElementById('adminToolbar');
+      const navbar = document.getElementById('mainNavbar');
+
+      if (appState.isAdmin) {
+        toolbar.classList.remove('hidden');
+        navbar.classList.remove('top-0');
+        navbar.classList.add('top-[52px]');
+        document.querySelectorAll('.admin-only').forEach((el) => el.classList.remove('hidden'));
+      } else {
+        toolbar.classList.add('hidden');
+        navbar.classList.add('top-0');
+        navbar.classList.remove('top-[52px]');
+        document.querySelectorAll('.admin-only').forEach((el) => el.classList.add('hidden'));
+      }
+    }
+
+    function renderEventAndUi() {
+      const info = appState.eventInfo;
+      const ui = appState.uiConfig;
+
+      document.title = info.title || 'BANGGI FUN RUN';
+
+      const navLogoSlot = document.getElementById('navbarLogoSlot');
+      const footLogoSlot = document.getElementById('footerLogoSlot');
+
+      if (ui.navbarLogoUrl) {
+        navLogoSlot.innerHTML = `<img src="${ui.navbarLogoUrl}" referrerpolicy="no-referrer" alt="Logo Acara" class="h-10 w-auto max-w-[140px] object-contain bg-transparent" />`;
+        footLogoSlot.innerHTML = `<img src="${ui.navbarLogoUrl}" referrerpolicy="no-referrer" alt="Logo Acara" class="h-9 w-auto max-w-[140px] object-contain bg-transparent" />`;
+      } else {
+        navLogoSlot.innerHTML = `
+          <div class="w-9 h-9 rounded-lg bg-accent flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+            <i class="fa-solid fa-person-running text-lg"></i>
+          </div>
+        `;
+        footLogoSlot.innerHTML = `
+          <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-white">
+            <i class="fa-solid fa-person-running"></i>
+          </div>
+        `;
+      }
+
+      document.getElementById('uiOrganisedByLabel').textContent = ui.organisedByLabel || 'Organised By :';
+      const orgSlot = document.getElementById('organiserLogoSlot');
+      if (ui.organiserLogoUrl) {
+        orgSlot.innerHTML = `<img src="${ui.organiserLogoUrl}" referrerpolicy="no-referrer" alt="Log Masuk Admin" class="h-9 sm:h-10 w-auto max-w-[170px] object-contain bg-transparent" />`;
+      } else {
+        orgSlot.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-gray-700 bg-gray-800/70 text-xs font-semibold text-gray-200">
+            <i class="fa-solid fa-building-shield text-accent"></i> Penganjur Acara
+          </span>
+        `;
+      }
+
+      const b1 = ui.brandPart1 || 'BANGGI';
+      const b2 = ui.brandPart2 || 'FUN';
+      const b3 = ui.brandPart3 || 'RUN';
+      const c1 = ui.brandColor1 || '#111827';
+      const c2 = ui.brandColor2 || '#F37021';
+      const c3 = ui.brandColor3 || '#0284C7';
+
+      const navP1 = document.getElementById('uiBrandPart1');
+      const navP2 = document.getElementById('uiBrandPart2');
+      const navP3 = document.getElementById('uiBrandPart3');
+      navP1.textContent = b1; navP1.style.color = c1;
+      navP2.textContent = b2; navP2.style.color = c2;
+      navP3.textContent = b3; navP3.style.color = c3;
+
+      const footP1 = document.getElementById('uiFooterBrand1');
+      const footP2 = document.getElementById('uiFooterBrand2');
+      const footP3 = document.getElementById('uiFooterBrand3');
+      footP1.textContent = b1; footP1.style.color = (c1.toLowerCase() === '#111827' || c1.toLowerCase() === '#000000') ? '#FFFFFF' : c1;
+      footP2.textContent = b2; footP2.style.color = c2;
+      footP3.textContent = b3; footP3.style.color = c3;
+
+      const subtext = (ui.brandSubtext !== undefined ? ui.brandSubtext : 'Powered By YBMM').trim();
+      const navSubEl = document.getElementById('uiBrandSubtext');
+      const footSubEl = document.getElementById('uiFooterBrandSubtext');
+      if (subtext) {
+        navSubEl.textContent = subtext;
+        navSubEl.classList.remove('hidden');
+        footSubEl.textContent = subtext;
+        footSubEl.classList.remove('hidden');
+      } else {
+        navSubEl.classList.add('hidden');
+        footSubEl.classList.add('hidden');
+      }
+
+      renderNavbarMenuPublic();
+
+      document.getElementById('uiHeroBadge').textContent = ui.heroBadge || 'ACARA LARIAN RASMI';
+      document.getElementById('displayTitle').textContent = info.title || 'BANGGI FUN RUN';
+      document.getElementById('uiInfoBoxTitle').textContent = ui.infoBoxTitle || 'MAKLUMAT ACARA';
+      document.getElementById('uiLabelDate').textContent = ui.labelDate || 'TARIKH';
+      document.getElementById('uiLabelTime').textContent = ui.labelTime || 'MASA';
+      document.getElementById('uiLabelLocation').textContent = ui.labelLocation || 'LOKASI';
+      document.getElementById('uiCalendarLinkText').textContent = ui.calendarLinkText || 'Tambah ke kalendar saya';
+
+      document.getElementById('displayDate').textContent = info.dateText || '-';
+      document.getElementById('displayTime').textContent = info.timeText || '-';
+      document.getElementById('displayLocation').textContent = info.locationText || '-';
+
+      document.getElementById('uiAboutSectionTitle').textContent = ui.aboutSectionTitle || 'TENTANG ACARA';
+      document.getElementById('displayAbout').textContent = info.aboutText || '-';
+      document.getElementById('uiCategoriesTitle').textContent = ui.categoriesTitle || 'KATEGORI JARAK LARIAN & HAK PELARI';
+
+      renderDistanceCategoriesPublic();
+      renderAgeGenderCategoriesPublic();
+
+      document.getElementById('uiRacePackTitle').textContent = ui.racePackTitle || 'PENGAMBILAN PEK LARIAN';
+      document.getElementById('displayRacePack').textContent = info.racePackCollection || '-';
+      document.getElementById('uiSidebarRegEndsTitle').textContent = ui.regEndsTitle || 'PENDAFTARAN TAMAT PADA';
+      document.getElementById('uiRegEndsTitle').textContent = ui.regEndsTitle || 'PENDAFTARAN TAMAT PADA';
+      document.getElementById('uiRegEndsNote').textContent = ui.regEndsNote || 'Pastikan pendaftaran diselesaikan sebelum tarikh tutup atau slot habis dijual.';
+
+      const isClosed = info.registrationStatus === 'CLOSED';
+      const badge = document.getElementById('badgeRegStatus');
+      const btnReg = document.getElementById('btnRegisterNow');
+      const statusNote = document.getElementById('displayRegStatusNote');
+
+      if (isClosed) {
+        badge.textContent = ui.statusClosedText || 'DITUTUP';
+        badge.className = 'text-[11px] font-display font-bold px-2.5 py-0.5 rounded-full uppercase bg-red-100 text-red-700';
+        btnReg.innerHTML = '<span>' + (ui.regClosedBtnText || 'PENDAFTARAN DITUTUP') + '</span> <i class="fa-solid fa-ban"></i>';
+        btnReg.className = 'w-full flex items-center justify-center gap-2 bg-gray-400 text-white font-display font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-xl cursor-not-allowed uppercase tracking-wider text-center';
+        btnReg.removeAttribute('href');
+        btnReg.onclick = (e) => e.preventDefault();
+        statusNote.textContent = ui.regStatusClosedNote || 'Status Pendaftaran: Telah Ditutup';
+      } else {
+        badge.textContent = ui.statusOpenText || 'DIBUKA';
+        badge.className = 'text-[11px] font-display font-bold px-2.5 py-0.5 rounded-full uppercase bg-green-100 text-green-700';
+        btnReg.innerHTML = '<span>' + (ui.regOpenBtnText || 'DAFTAR SEKARANG') + '</span> <i class="fa-solid fa-arrow-right"></i>';
+        btnReg.className = 'w-full flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white font-display font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-xl shadow-md hover:shadow-lg transition uppercase tracking-wider text-center';
+        const url = info.registrationUrl || '#register-info';
+        if (url === '#register-info') {
+          btnReg.setAttribute('href', '#register-info');
+          btnReg.removeAttribute('target');
+          btnReg.onclick = (e) => {
+            e.preventDefault();
+            showInfoPopup(
+              ui.regPopupTitle || 'Pendaftaran Banggi Fun Run Dibuka!',
+              ui.regPopupBody || ('Pendaftaran untuk "' + (info.title || 'Banggi Fun Run') + '" kini dibuka!'),
+              'fa-ticket'
+            );
+          };
+        } else {
+          btnReg.setAttribute('href', url);
+          btnReg.setAttribute('target', '_blank');
+          btnReg.onclick = null;
+        }
+        statusNote.textContent = ui.regStatusOpenNote || 'Status Pendaftaran: Dibuka Secara Rasmi';
+      }
+
+      startCountdownTimer(info.registrationEndsAt, isClosed);
+      document.getElementById('btnAddToCalendar').href = buildGoogleCalendarUrl(info);
+
+      document.getElementById('uiFooterDesc').textContent = ui.footerDesc || '';
+      document.getElementById('uiFooterNavTitle').textContent = ui.footerNavTitle || 'NAVIGASI';
+      document.getElementById('uiFooterContactTitle').textContent = ui.footerContactTitle || 'HUBUNGI KAMI';
+      document.getElementById('uiFooterEmail').textContent = ui.footerEmail || '';
+      document.getElementById('uiFooterAddress').textContent = ui.footerAddress || '';
+      document.getElementById('uiFooterCopyright').textContent = ui.footerCopyright || '';
+
+      renderFooterNavPublic();
+
+      document.getElementById('uiSocialFb').href = ui.socialFb || '#top';
+      document.getElementById('uiSocialTt').href = ui.socialTt || '#top';
+    }
+
+    function renderNavbarMenuPublic() {
+      const desktopNav = document.getElementById('desktopNavbarMenu');
+      const mobileNav = document.getElementById('mobileMenuDropdown');
+      const links = (appState.uiConfig && appState.uiConfig.navbarLinks) || [];
+
+      desktopNav.innerHTML = '';
+      mobileNav.innerHTML = '';
+
+      links.forEach((lnk) => {
+        const href = lnk.url || '#top';
+        const label = lnk.label || 'MENU';
+
+        const aDesk = document.createElement('a');
+        aDesk.href = href;
+        aDesk.textContent = label;
+        aDesk.className = 'hover:text-accent transition uppercase';
+        if (href.startsWith('http')) {
+          aDesk.target = '_blank';
+          aDesk.rel = 'noopener noreferrer';
+        }
+        desktopNav.appendChild(aDesk);
+
+        const aMob = document.createElement('a');
+        aMob.href = href;
+        aMob.textContent = label;
+        aMob.className = 'block py-2 px-2 rounded hover:bg-gray-50 hover:text-accent uppercase';
+        if (href.startsWith('http')) {
+          aMob.target = '_blank';
+          aMob.rel = 'noopener noreferrer';
+        }
+        aMob.addEventListener('click', () => {
+          mobileNav.classList.add('hidden');
+        });
+        mobileNav.appendChild(aMob);
+      });
+    }
+
+    function startCountdownTimer(targetIso, isClosed) {
+      if (countdownTimerId) {
+        clearInterval(countdownTimerId);
+        countdownTimerId = null;
+      }
+
+      const readableTarget = formatReadableDateTime(targetIso);
+      document.getElementById('displayCountdownTarget').textContent = 'Tarikh Tutup: ' + readableTarget;
+      document.getElementById('displayRegEndsBigDate').textContent = 'Tarikh Tutup: ' + readableTarget;
+
+      const setZero = () => {
+        ['sbCdDays', 'sbCdHours', 'sbCdMins', 'sbCdSecs', 'mainCdDays', 'mainCdHours', 'mainCdMins', 'mainCdSecs'].forEach((id) => {
+          document.getElementById(id).textContent = '00';
+        });
+      };
+
+      const targetDate = parseLocalDateTime(targetIso);
+      if (isClosed || !targetDate) {
+        setZero();
+        return;
+      }
+
+      const tick = () => {
+        const now = Date.now();
+        const diff = targetDate.getTime() - now;
+
+        if (diff <= 0) {
+          setZero();
+          if (countdownTimerId) {
+            clearInterval(countdownTimerId);
+            countdownTimerId = null;
+          }
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const mins = Math.floor((totalSeconds % 3600) / 60);
+        const secs = totalSeconds % 60;
+
+        const dStr = String(days).padStart(2, '0');
+        const hStr = String(hours).padStart(2, '0');
+        const mStr = String(mins).padStart(2, '0');
+        const sStr = String(secs).padStart(2, '0');
+
+        document.getElementById('sbCdDays').textContent = dStr;
+        document.getElementById('sbCdHours').textContent = hStr;
+        document.getElementById('sbCdMins').textContent = mStr;
+        document.getElementById('sbCdSecs').textContent = sStr;
+
+        document.getElementById('mainCdDays').textContent = dStr;
+        document.getElementById('mainCdHours').textContent = hStr;
+        document.getElementById('mainCdMins').textContent = mStr;
+        document.getElementById('mainCdSecs').textContent = sStr;
+      };
+
+      tick();
+      countdownTimerId = setInterval(tick, 1000);
+    }
+
+    function renderFooterNavPublic() {
+      const listEl = document.getElementById('uiFooterNavList');
+      const links = (appState.uiConfig && appState.uiConfig.footerNavLinks) || [];
+      listEl.innerHTML = '';
+
+      links.forEach((lnk) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.textContent = lnk.label || 'Pautan';
+        a.href = lnk.url || '#top';
+        a.className = 'hover:text-accent transition';
+        if (lnk.url && lnk.url.startsWith('http')) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        li.appendChild(a);
+        listEl.appendChild(li);
+      });
+    }
+
+    function renderDistanceCategoriesPublic() {
+      const container = document.getElementById('distanceCategoriesContainer');
+      const list = appState.distanceCategories || [];
+      container.innerHTML = '';
+
+      if (list.length === 1) {
+        container.className = 'grid grid-cols-1 gap-4 mb-8';
+      } else if (list.length === 2) {
+        container.className = 'grid grid-cols-1 md:grid-cols-2 gap-4 mb-8';
+      } else {
+        container.className = 'grid grid-cols-1 md:grid-cols-3 gap-4 mb-8';
+      }
+
+      const badgeColors = ['bg-accent', 'bg-gray-900', 'bg-accent-dark'];
+
+      list.forEach((cat, idx) => {
+        const card = document.createElement('div');
+        card.className = 'border border-gray-200 rounded-xl p-4 bg-gray-50 hover:border-accent transition';
+
+        const badge = document.createElement('span');
+        badge.className = 'inline-block ' + badgeColors[idx % badgeColors.length] + ' text-white font-display font-extrabold text-xs px-2.5 py-1 rounded uppercase mb-2';
+        badge.textContent = cat.name || ('KATEGORI ' + (idx + 1));
+
+        const desc = document.createElement('p');
+        desc.className = 'text-xs sm:text-sm text-gray-700 leading-relaxed whitespace-pre-line';
+        desc.textContent = cat.desc || '-';
+
+        card.appendChild(badge);
+        card.appendChild(desc);
+        container.appendChild(card);
+      });
+    }
+
+    function renderAgeGenderCategoriesPublic() {
+      const section = document.getElementById('ageGenderSection');
+      const titleSpan = document.querySelector('#uiAgeGenderTitle span');
+      titleSpan.textContent = (appState.uiConfig && appState.uiConfig.ageGenderTitle) || 'KATEGORI JANTINA & UMUR';
+
+      const list = appState.ageGenderCategories || [];
+      const males = list.filter((i) => i.gender === 'Lelaki');
+      const females = list.filter((i) => i.gender === 'Perempuan');
+
+      if (!appState.isAdmin && list.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+
+      const maleUl = document.getElementById('maleAgeList');
+      const femaleUl = document.getElementById('femaleAgeList');
+      maleUl.innerHTML = '';
+      femaleUl.innerHTML = '';
+
+      if (males.length === 0) {
+        maleUl.innerHTML = '<li class="text-gray-400 italic text-xs">Tiada kategori umur ditetapkan.</li>';
+      } else {
+        males.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-blue-100';
+          const lbl = document.createElement('span');
+          lbl.className = 'font-semibold text-gray-800';
+          lbl.textContent = item.ageLabel;
+          li.appendChild(lbl);
+          if (item.note) {
+            const note = document.createElement('span');
+            note.className = 'text-[11px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full shrink-0';
+            note.textContent = item.note;
+            li.appendChild(note);
+          }
+          maleUl.appendChild(li);
+        });
+      }
+
+      if (females.length === 0) {
+        femaleUl.innerHTML = '<li class="text-gray-400 italic text-xs">Tiada kategori umur ditetapkan.</li>';
+      } else {
+        females.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-orange-100';
+          const lbl = document.createElement('span');
+          lbl.className = 'font-semibold text-gray-800';
+          lbl.textContent = item.ageLabel;
+          li.appendChild(lbl);
+          if (item.note) {
+            const note = document.createElement('span');
+            note.className = 'text-[11px] font-bold bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full shrink-0';
+            note.textContent = item.note;
+            li.appendChild(note);
+          }
+          femaleUl.appendChild(li);
+        });
+      }
+    }
+
+    function formatReadableDateTime(isoVal) {
+      if (!isoVal) return 'Akan Diumumkan';
+      const d = parseLocalDateTime(isoVal);
+      if (!d) return isoVal;
+      return d.toLocaleDateString('ms-MY', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }) + ', ' + d.toLocaleTimeString('ms-MY', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function buildGoogleCalendarUrl(info) {
+      const toLocalGCalFmt = (d) => {
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const min = String(d.getMinutes()).padStart(2, '0');
+        return `${yyyy}${mm}${dd}T${hh}${min}00`;
+      };
+
+      const startDate = parseLocalDateTime(info.calendarStartIso) || new Date(2027, 10, 14, 6, 0, 0);
+      let endDate = parseLocalDateTime(info.calendarEndIso);
+      if (!endDate || endDate.getTime() <= startDate.getTime()) {
+        endDate = new Date(startDate.getTime() + 5 * 60 * 60 * 1000);
+      }
+
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: info.title || 'BANGGI FUN RUN',
+        dates: toLocalGCalFmt(startDate) + '/' + toLocalGCalFmt(endDate),
+        ctz: 'Asia/Kuala_Lumpur',
+        location: info.locationText || '',
+        details: info.aboutText || ''
+      });
+      return 'https://calendar.google.com/calendar/render?' + params.toString();
+    }
+
+    // ==================== RENDER POSTER & KATEGORI DINAMIK ====================
+    function renderAllPosters() {
+      renderHeroBannerSection();
+      renderVerticalPosterFeed();
+    }
+
+    function renderHeroBannerSection() {
+      const heroImages = appState.posters.HERO_BANNER || [];
+      const displayEl = document.getElementById('heroBannerDisplay');
+      const adminEl = document.getElementById('heroAdminControls');
+
+      displayEl.innerHTML = '';
+
+      if (heroImages.length === 0) {
+        displayEl.innerHTML = `
+          <div class="w-full h-72 sm:h-96 bg-gradient-to-br from-orange-50 to-orange-100 border-2 border-dashed border-orange-300 rounded-xl flex flex-col items-center justify-center text-center p-6">
+            <i class="fa-regular fa-image text-5xl text-accent mb-3"></i>
+            <p class="font-display font-bold text-gray-800 uppercase">Poster Banner Utama Belum Dimuat Naik</p>
+            <p class="text-xs text-gray-500 mt-1">Pentadbir boleh log masuk melalui logo penganjur di bahagian bawah halaman.</p>
+          </div>
+        `;
+      } else {
+        heroImages.forEach((img, idx) => {
+          displayEl.appendChild(createPosterCardElement('HERO_BANNER', img, idx, heroImages.length, true));
+        });
+      }
+
+      adminEl.innerHTML = '';
+      if (appState.isAdmin) {
+        adminEl.appendChild(createAdminUploaderBox('HERO_BANNER', 'Banner Utama'));
+      }
+    }
+
+    function renderVerticalPosterFeed() {
+      const container = document.getElementById('verticalPosterFeed');
+      container.innerHTML = '';
+      const categories = appState.posterCategories || [];
+
+      let visibleCount = 0;
+
+      categories.forEach((cat, catIdx) => {
+        const images = appState.posters[cat.key] || [];
+        const sectionTitle = cat.title || cat.key;
+        const iconClass = cat.icon || 'fa-images';
+        const descText = (cat.description || '').trim();
+        const linkUrl = (cat.linkUrl || '').trim();
+        const linkText = (cat.linkText || '').trim() || 'Buka Pautan';
+
+        if (!appState.isAdmin && images.length === 0 && !descText && !linkUrl) {
+          return;
+        }
+
+        visibleCount++;
+
+        const sectionWrapper = document.createElement('div');
+        sectionWrapper.id = 'sec-' + cat.key;
+        sectionWrapper.className = 'poster-section-wrapper scroll-mt-24';
+        sectionWrapper.setAttribute('data-section-title', sectionTitle);
+
+        const headerDiv = document.createElement('div');
+        headerDiv.className = 'flex flex-wrap items-center justify-between border-b-2 border-gray-200 pb-3 mb-5 gap-2';
+
+        const h2El = document.createElement('h2');
+        h2El.className = 'font-display font-black text-xl sm:text-2xl text-gray-900 uppercase tracking-wide flex items-center gap-2.5';
+        h2El.innerHTML = `<span class="w-1.5 h-7 bg-accent rounded-full inline-block"></span><i class="fa-solid ${iconClass} text-accent text-lg"></i>`;
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = sectionTitle;
+        h2El.appendChild(titleSpan);
+        headerDiv.appendChild(h2El);
+
+        if (appState.isAdmin) {
+          const rightControls = document.createElement('div');
+          rightControls.className = 'flex flex-wrap items-center gap-1.5 shrink-0';
+
+          const countBadge = document.createElement('span');
+          countBadge.className = 'text-xs font-bold bg-gray-100 text-gray-700 px-2.5 py-1 rounded-full';
+          countBadge.textContent = images.length + ' Poster';
+
+          const btnCatUp = document.createElement('button');
+          btnCatUp.type = 'button';
+          btnCatUp.disabled = catIdx === 0;
+          btnCatUp.className = 'px-2 py-1 rounded bg-gray-100 hover:bg-accent hover:text-white disabled:opacity-30 text-xs cursor-pointer';
+          btnCatUp.title = 'Naikkan kategori';
+          btnCatUp.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+          btnCatUp.addEventListener('click', () => movePosterCategory(catIdx, -1));
+
+          const btnCatDown = document.createElement('button');
+          btnCatDown.type = 'button';
+          btnCatDown.disabled = catIdx === categories.length - 1;
+          btnCatDown.className = 'px-2 py-1 rounded bg-gray-100 hover:bg-accent hover:text-white disabled:opacity-30 text-xs cursor-pointer';
+          btnCatDown.title = 'Turunkan kategori';
+          btnCatDown.innerHTML = '<i class="fa-solid fa-arrow-down"></i>';
+          btnCatDown.addEventListener('click', () => movePosterCategory(catIdx, 1));
+
+          const editSecBtn = document.createElement('button');
+          editSecBtn.type = 'button';
+          editSecBtn.className = 'px-2.5 py-1 rounded bg-orange-50 text-accent hover:bg-accent hover:text-white text-xs font-bold transition cursor-pointer';
+          editSecBtn.innerHTML = '<i class="fa-solid fa-pen"></i> Edit / Ayat / URL';
+          editSecBtn.addEventListener('click', () => openCategoryModal(cat));
+
+          const delSecBtn = document.createElement('button');
+          delSecBtn.type = 'button';
+          delSecBtn.className = 'px-2.5 py-1 rounded bg-red-50 text-red-600 hover:bg-red-600 hover:text-white text-xs font-bold transition cursor-pointer';
+          delSecBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Padam';
+          delSecBtn.addEventListener('click', () => handleDeleteCategory(cat.key, sectionTitle, images.length));
+
+          rightControls.appendChild(countBadge);
+          rightControls.appendChild(btnCatUp);
+          rightControls.appendChild(btnCatDown);
+          rightControls.appendChild(editSecBtn);
+          rightControls.appendChild(delSecBtn);
+          headerDiv.appendChild(rightControls);
+        }
+
+        sectionWrapper.appendChild(headerDiv);
+
+        if (descText || linkUrl) {
+          const infoBox = document.createElement('div');
+          infoBox.className = 'mb-5 bg-gray-50 border border-gray-200 rounded-xl p-4 sm:p-5 space-y-3';
+
+          if (descText) {
+            const pDesc = document.createElement('p');
+            pDesc.className = 'text-sm sm:text-base text-gray-700 leading-relaxed whitespace-pre-line';
+            pDesc.textContent = descText;
+            infoBox.appendChild(pDesc);
+          }
+
+          if (linkUrl) {
+            const btnLink = document.createElement('a');
+            btnLink.href = linkUrl;
+            if (linkUrl.startsWith('http')) {
+              btnLink.target = '_blank';
+              btnLink.rel = 'noopener noreferrer';
+            }
+            btnLink.className = 'inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-sm transition uppercase tracking-wide';
+            btnLink.innerHTML = `<span>${linkText}</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>`;
+            infoBox.appendChild(btnLink);
+          }
+
+          sectionWrapper.appendChild(infoBox);
+        }
+
+        const listDiv = document.createElement('div');
+        listDiv.className = 'space-y-4';
+
+        if (images.length === 0 && appState.isAdmin && !descText && !linkUrl) {
+          const emptyNote = document.createElement('div');
+          emptyNote.className = 'text-center py-6 bg-gray-50 rounded-xl border border-gray-200 text-xs text-gray-500';
+          emptyNote.innerHTML = '<i class="fa-regular fa-eye-slash mr-1"></i> Seksyen ini disembunyikan daripada pelawat awam kerana belum mempunyai poster, ayat atau URL.';
+          listDiv.appendChild(emptyNote);
+        } else {
+          images.forEach((img, idx) => {
+            listDiv.appendChild(createPosterCardElement(cat.key, img, idx, images.length, false));
+          });
+        }
+
+        sectionWrapper.appendChild(listDiv);
+
+        if (appState.isAdmin) {
+          const uploaderContainer = document.createElement('div');
+          uploaderContainer.className = 'mt-4';
+          uploaderContainer.appendChild(createAdminUploaderBox(cat.key, sectionTitle));
+          sectionWrapper.appendChild(uploaderContainer);
+        }
+
+        container.appendChild(sectionWrapper);
+      });
+
+      if (!appState.isAdmin && visibleCount === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 bg-gray-50 rounded-2xl border border-gray-200">
+            <i class="fa-solid fa-images text-4xl text-gray-300 mb-3"></i>
+            <p class="font-display font-bold text-gray-600 uppercase">Poster Acara Bakal Dikemas Kini</p>
+            <p class="text-xs text-gray-400 mt-1">Pentadbir boleh log masuk melalui logo penganjur di bahagian bawah halaman.</p>
+          </div>
+        `;
+      }
+    }
+
+    function createPosterCardElement(sectionKey, imgObj, index, total, isHero) {
+      const card = document.createElement('div');
+      card.className = 'relative group rounded-xl overflow-hidden border border-gray-200 bg-white shadow-sm';
+
+      const imgEl = document.createElement('img');
+      imgEl.src = imgObj.url;
+      imgEl.alt = imgObj.name || sectionKey;
+      imgEl.loading = isHero ? 'eager' : 'lazy';
+      imgEl.setAttribute('referrerpolicy', 'no-referrer');
+      imgEl.className = 'w-full h-auto object-contain block mx-auto';
+      card.appendChild(imgEl);
+
+      if (appState.isAdmin) {
+        const controls = document.createElement('div');
+        controls.className = 'bg-gray-900/90 text-white px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs';
+
+        const label = document.createElement('span');
+        label.className = 'truncate max-w-[200px] sm:max-w-xs font-medium text-gray-300';
+        label.textContent = 'Poster #' + (index + 1) + ' — ' + (imgObj.name || 'Poster');
+
+        const btnGroup = document.createElement('div');
+        btnGroup.className = 'flex items-center gap-1.5';
+
+        const btnUp = document.createElement('button');
+        btnUp.type = 'button';
+        btnUp.disabled = index === 0;
+        btnUp.className = 'px-2.5 py-1 rounded bg-gray-700 hover:bg-accent disabled:opacity-30 transition cursor-pointer';
+        btnUp.title = 'Naikkan urutan poster';
+        btnUp.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+        btnUp.addEventListener('click', () => handleImageAction(sectionKey, 'MOVE_UP', index, btnUp));
+
+        const btnDown = document.createElement('button');
+        btnDown.type = 'button';
+        btnDown.disabled = index === total - 1;
+        btnDown.className = 'px-2.5 py-1 rounded bg-gray-700 hover:bg-accent disabled:opacity-30 transition cursor-pointer';
+        btnDown.title = 'Turunkan urutan poster';
+        btnDown.innerHTML = '<i class="fa-solid fa-arrow-down"></i>';
+        btnDown.addEventListener('click', () => handleImageAction(sectionKey, 'MOVE_DOWN', index, btnDown));
+
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.className = 'px-2.5 py-1 rounded bg-red-600 hover:bg-red-700 transition cursor-pointer font-semibold ml-1';
+        btnDel.innerHTML = '<i class="fa-solid fa-trash-can mr-1"></i> Padam';
+        btnDel.addEventListener('click', () => {
+          if (confirm('Adakah anda pasti mahu memadam poster ini?')) {
+            handleImageAction(sectionKey, 'DELETE', index, btnDel);
+          }
+        });
+
+        btnGroup.appendChild(btnUp);
+        btnGroup.appendChild(btnDown);
+        btnGroup.appendChild(btnDel);
+
+        controls.appendChild(label);
+        controls.appendChild(btnGroup);
+        card.appendChild(controls);
+      }
+
+      return card;
+    }
+
+    function createAdminUploaderBox(sectionKey, sectionTitle) {
+      const box = document.createElement('div');
+      box.className = 'poster-dropzone border-2 border-dashed border-gray-300 rounded-xl p-5 bg-gray-50 text-center transition';
+
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = 'image/*';
+      fileInput.multiple = true;
+      fileInput.className = 'hidden';
+
+      const statusDiv = document.createElement('div');
+      statusDiv.className = 'hidden mt-3 text-xs font-semibold text-accent flex items-center justify-center gap-2';
+
+      const btnUpload = document.createElement('button');
+      btnUpload.type = 'button';
+      btnUpload.className = 'inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-display font-bold text-xs px-4 py-2.5 rounded-lg shadow-sm transition uppercase cursor-pointer';
+      btnUpload.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> + Tambah / Muat Naik Poster (' + sectionTitle + ')';
+
+      const hint = document.createElement('p');
+      hint.className = 'text-xs text-gray-500 mt-2';
+      hint.textContent = 'Sokong lebih daripada 1 poster. Seret & lepas berbilang gambar atau klik butang di atas.';
+
+      btnUpload.addEventListener('click', () => fileInput.click());
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+          processMultipleUploads(sectionKey, Array.from(e.target.files), statusDiv, btnUpload);
+          fileInput.value = '';
+        }
+      });
+
+      box.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        box.classList.add('dragover');
+      });
+      box.addEventListener('dragleave', () => {
+        box.classList.remove('dragover');
+      });
+      box.addEventListener('drop', (e) => {
+        e.preventDefault();
+        box.classList.remove('dragover');
+        const files = Array.from(e.dataTransfer.files || []).filter((f) => f.type.startsWith('image/'));
+        if (files.length > 0) {
+          processMultipleUploads(sectionKey, files, statusDiv, btnUpload);
+        } else {
+          showToast('Sila seret fail gambar sahaja (JPG, PNG, WebP).', 'error');
+        }
+      });
+
+      box.appendChild(fileInput);
+      box.appendChild(btnUpload);
+      box.appendChild(hint);
+      box.appendChild(statusDiv);
+      return box;
+    }
+
+    async function processMultipleUploads(sectionKey, files, statusDiv, btnUpload) {
+      btnUpload.disabled = true;
+      btnUpload.classList.add('opacity-60');
+      statusDiv.classList.remove('hidden');
+
+      let successCount = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        statusDiv.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-base"></i> <span>Memuat naik ${i + 1} daripada ${files.length}: ${file.name}...</span>`;
+
+        try {
+          const base64Data = await readFileAsBase64(file);
+          const res = await callGAS(
+            'uploadImageToDrive',
+            sectionKey,
+            file.name,
+            file.type || 'image/jpeg',
+            base64Data,
+            appState.adminPassword
+          );
+          if (res && res.success) {
+            applyServerData(res.data);
+            successCount++;
+          }
+        } catch (err) {
+          showToast('Ralat muat naik ' + file.name + ': ' + err.message, 'error');
+        }
+      }
+
+      statusDiv.classList.add('hidden');
+      btnUpload.disabled = false;
+      btnUpload.classList.remove('opacity-60');
+
+      renderAllPosters();
+      if (successCount > 0) {
+        showToast(`${successCount} poster berjaya dimuat naik ke Google Drive!`, 'success');
+      }
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('Gagal membaca fail gambar.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageAction(sectionKey, action, index, btnEl) {
+      const originalHtml = btnEl.innerHTML;
+      btnEl.disabled = true;
+      btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+
+      try {
+        const res = await callGAS('deleteOrReorderImage', sectionKey, action, index, appState.adminPassword);
+        if (res && res.success) {
+          applyServerData(res.data);
+          renderAllPosters();
+          showToast('Susunan / senarai poster dikemas kini.', 'success');
+        }
+      } catch (err) {
+        showToast('Gagal mengemas kini gambar: ' + err.message, 'error');
+        btnEl.disabled = false;
+        btnEl.innerHTML = originalHtml;
+      }
+    }
+
+    // ==================== PENGURUSAN KATEGORI POSTER & PANDUAN SEKSYEN ====================
+    function getAvailableSectionOptions() {
+      const options = [
+        { label: 'Bahagian Utama / Atas', url: '#top' },
+        { label: 'Tentang Acara & Kategori', url: '#about-section' },
+        { label: 'Semua Galeri Poster', url: '#verticalPosterFeed' },
+        { label: 'Kaki Halaman / Hubungi', url: '#main-footer' }
+      ];
+      (appState.posterCategories || []).forEach((cat) => {
+        options.push({
+          label: cat.title || cat.key,
+          url: '#sec-' + cat.key
+        });
+      });
+      return options;
+    }
+
+    function renderSectionGuideChips() {
+      const container = document.getElementById('sectionGuideChips');
+      if (!container) return;
+      container.innerHTML = '';
+
+      getAvailableSectionOptions().forEach((opt) => {
+        const chip = document.createElement('span');
+        chip.className = 'inline-flex items-center gap-1 bg-white border border-blue-200 text-blue-900 text-[11px] px-2 py-0.5 rounded-md shadow-xs';
+        chip.innerHTML = `<span class="font-semibold">${opt.label}:</span> <code class="text-accent font-bold">${opt.url}</code>`;
+        container.appendChild(chip);
+      });
+    }
+
+    function buildSectionPresetSelect(onSelectCallback) {
+      const sel = document.createElement('select');
+      sel.className = 'px-2.5 py-1.5 border border-blue-200 rounded text-xs bg-blue-50/70 text-blue-900 font-medium focus:outline-none focus:border-accent';
+
+      const defaultOpt = document.createElement('option');
+      defaultOpt.value = '';
+      defaultOpt.textContent = '-- Pilih Seksyen Pantas --';
+      sel.appendChild(defaultOpt);
+
+      getAvailableSectionOptions().forEach((opt) => {
+        const o = document.createElement('option');
+        o.value = opt.url;
+        o.textContent = opt.label + ' (' + opt.url + ')';
+        o.setAttribute('data-clean-label', opt.label);
+        sel.appendChild(o);
+      });
+
+      sel.addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (!val) return;
+        const selectedOption = e.target.options[e.target.selectedIndex];
+        const cleanLabel = selectedOption.getAttribute('data-clean-label') || '';
+        onSelectCallback(val, cleanLabel);
+        sel.value = '';
+      });
+
+      return sel;
+    }
+
+    function openCategoryModal(existingCat) {
+      const titleEl = document.getElementById('catModalTitle');
+      const keyInp = document.getElementById('catEditKey');
+      const nameInp = document.getElementById('catInputTitle');
+      const iconSel = document.getElementById('catInputIcon');
+      const descInp = document.getElementById('catInputDesc');
+      const urlInp = document.getElementById('catInputUrl');
+      const urlTextInp = document.getElementById('catInputUrlText');
+
+      if (existingCat) {
+        titleEl.textContent = 'Sunting Kategori Poster';
+        keyInp.value = existingCat.key;
+        nameInp.value = existingCat.title || '';
+        iconSel.value = existingCat.icon || 'fa-tags';
+        descInp.value = existingCat.description || '';
+        urlInp.value = existingCat.linkUrl || '';
+        urlTextInp.value = existingCat.linkText || '';
+      } else {
+        titleEl.textContent = 'Tambah Kategori Poster Baharu';
+        keyInp.value = '';
+        nameInp.value = '';
+        iconSel.value = 'fa-tags';
+        descInp.value = '';
+        urlInp.value = '';
+        urlTextInp.value = '';
+      }
+      openModal('categoryModal');
+    }
+
+    async function movePosterCategory(index, delta) {
+      const newIndex = index + delta;
+      if (newIndex < 0 || newIndex >= appState.posterCategories.length) return;
+
+      const list = appState.posterCategories.map((c) => Object.assign({}, c));
+      const temp = list[index];
+      list[index] = list[newIndex];
+      list[newIndex] = temp;
+
+      try {
+        showToast('Mengemas kini susunan kategori...', 'info');
+        const res = await callGAS('savePosterCategories', list, appState.adminPassword);
+        if (res && res.success) {
+          applyServerData(res.data);
+          renderAllPosters();
+          renderCategoryManagerList();
+          renderSectionGuideChips();
+          showToast('Susunan kategori poster berjaya dikemas kini!', 'success');
+        }
+      } catch (err) {
+        showToast('Gagal mengubah susunan: ' + err.message, 'error');
+      }
+    }
+
+    async function handleDeleteCategory(catKey, catTitle, imageCount) {
+      const msg = imageCount > 0
+        ? `Kategori "${catTitle}" mengandungi ${imageCount} poster. Memadam kategori ini turut memadam semua poster di dalamnya. Teruskan?`
+        : `Adakah anda pasti mahu memadam kategori "${catTitle}"?`;
+
+      if (!confirm(msg)) return;
+
+      try {
+        showToast('Memadam kategori...', 'info');
+        const res = await callGAS('deletePosterCategory', catKey, appState.adminPassword);
+        if (res && res.success) {
+          applyServerData(res.data);
+          renderAllPosters();
+          renderCategoryManagerList();
+          renderSectionGuideChips();
+          showToast(`Kategori "${catTitle}" berjaya dipadam.`, 'success');
+        }
+      } catch (err) {
+        showToast('Gagal memadam kategori: ' + err.message, 'error');
+      }
+    }
+
+    function renderCategoryManagerList() {
+      const listEl = document.getElementById('posterCategoriesManagerList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      const cats = appState.posterCategories || [];
+      if (cats.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-gray-500 italic text-center py-4">Tiada kategori poster. Klik Tambah Kategori Baharu.</p>';
+        return;
+      }
+
+      cats.forEach((cat, idx) => {
+        const count = (appState.posters[cat.key] || []).length;
+        const row = document.createElement('div');
+        row.className = 'flex flex-wrap items-center justify-between gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5';
+
+        const left = document.createElement('div');
+        left.className = 'flex flex-wrap items-center gap-2';
+        left.innerHTML = `<i class="fa-solid ${cat.icon || 'fa-images'} text-accent"></i>`;
+        const txt = document.createElement('span');
+        txt.className = 'font-display font-bold text-xs text-gray-900 uppercase';
+        txt.textContent = cat.title;
+        const badge = document.createElement('span');
+        badge.className = 'text-[11px] bg-white border border-gray-200 text-gray-600 px-2 py-0.5 rounded-full';
+        badge.textContent = count + ' poster';
+        left.appendChild(txt);
+        left.appendChild(badge);
+
+        if (cat.description) {
+          const bDesc = document.createElement('span');
+          bDesc.className = 'text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-semibold';
+          bDesc.textContent = 'Ada Ayat';
+          left.appendChild(bDesc);
+        }
+        if (cat.linkUrl) {
+          const bUrl = document.createElement('span');
+          bUrl.className = 'text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold';
+          bUrl.textContent = 'Ada URL';
+          left.appendChild(bUrl);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-1.5';
+
+        const bUp = document.createElement('button');
+        bUp.type = 'button';
+        bUp.disabled = idx === 0;
+        bUp.className = 'px-2 py-1 rounded bg-white border border-gray-300 text-xs disabled:opacity-30 cursor-pointer';
+        bUp.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+        bUp.addEventListener('click', () => movePosterCategory(idx, -1));
+
+        const bDown = document.createElement('button');
+        bDown.type = 'button';
+        bDown.disabled = idx === cats.length - 1;
+        bDown.className = 'px-2 py-1 rounded bg-white border border-gray-300 text-xs disabled:opacity-30 cursor-pointer';
+        bDown.innerHTML = '<i class="fa-solid fa-arrow-down"></i>';
+        bDown.addEventListener('click', () => movePosterCategory(idx, 1));
+
+        const bEdit = document.createElement('button');
+        bEdit.type = 'button';
+        bEdit.className = 'px-2.5 py-1 rounded bg-orange-100 text-accent font-bold text-xs cursor-pointer';
+        bEdit.innerHTML = '<i class="fa-solid fa-pen"></i>';
+        bEdit.addEventListener('click', () => openCategoryModal(cat));
+
+        const bDel = document.createElement('button');
+        bDel.type = 'button';
+        bDel.className = 'px-2.5 py-1 rounded bg-red-100 text-red-600 font-bold text-xs cursor-pointer';
+        bDel.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+        bDel.addEventListener('click', () => handleDeleteCategory(cat.key, cat.title, count));
+
+        actions.appendChild(bUp);
+        actions.appendChild(bDown);
+        actions.appendChild(bEdit);
+        actions.appendChild(bDel);
+
+        row.appendChild(left);
+        row.appendChild(actions);
+        listEl.appendChild(row);
+      });
+    }
+
+    // ==================== PEMBANTU EDITOR JARAK, UMUR, MENU NAVBAR & FOOTER ====================
+    function toggleDistanceEditorBoxes(count) {
+      for (let i = 0; i < 3; i++) {
+        const box = document.getElementById('distEditorBox_' + i);
+        if (i < count) {
+          box.classList.remove('hidden');
+        } else {
+          box.classList.add('hidden');
+        }
+      }
+    }
+
+    function appendAgeGenderEditorRow(item) {
+      const container = document.getElementById('ageGenderEditorList');
+      const row = document.createElement('div');
+      row.className = 'age-gender-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2.5 rounded-lg border border-gray-200';
+
+      const selGender = document.createElement('select');
+      selGender.className = 'ag-gender sm:col-span-3 px-2.5 py-1.5 border border-gray-300 rounded text-xs font-bold bg-white';
+      selGender.innerHTML = '<option value="Lelaki">Lelaki</option><option value="Perempuan">Perempuan</option>';
+      selGender.value = item.gender === 'Perempuan' ? 'Perempuan' : 'Lelaki';
+
+      const inpLabel = document.createElement('input');
+      inpLabel.type = 'text';
+      inpLabel.placeholder = 'Kategori & Umur (cth: Terbuka 18-39 Tahun)';
+      inpLabel.value = item.ageLabel || '';
+      inpLabel.className = 'ag-label sm:col-span-5 px-2.5 py-1.5 border border-gray-300 rounded text-xs';
+
+      const inpNote = document.createElement('input');
+      inpNote.type = 'text';
+      inpNote.placeholder = 'Nota/Jarak (cth: 10KM & 21.1KM)';
+      inpNote.value = item.note || '';
+      inpNote.className = 'ag-note sm:col-span-3 px-2.5 py-1.5 border border-gray-300 rounded text-xs';
+
+      const btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'sm:col-span-1 px-2 py-1.5 bg-red-100 hover:bg-red-600 text-red-600 hover:text-white rounded text-xs cursor-pointer transition';
+      btnDel.title = 'Padam kategori umur';
+      btnDel.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+      btnDel.addEventListener('click', () => row.remove());
+
+      row.appendChild(selGender);
+      row.appendChild(inpLabel);
+      row.appendChild(inpNote);
+      row.appendChild(btnDel);
+      container.appendChild(row);
+    }
+
+    function appendNavbarMenuEditorRow(item) {
+      const container = document.getElementById('navbarMenuEditorList');
+      const row = document.createElement('div');
+      row.className = 'navbar-menu-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2.5 rounded-lg border border-gray-200';
+
+      const inpLabel = document.createElement('input');
+      inpLabel.type = 'text';
+      inpLabel.placeholder = 'Nama Menu (cth: E-SIJIL)';
+      inpLabel.value = item.label || '';
+      inpLabel.className = 'nm-label sm:col-span-3 px-2.5 py-1.5 border border-gray-300 rounded text-xs font-semibold uppercase';
+
+      const inpUrl = document.createElement('input');
+      inpUrl.type = 'text';
+      inpUrl.placeholder = '#sec-... atau https://...';
+      inpUrl.value = item.url || '#top';
+      inpUrl.className = 'nm-url sm:col-span-4 px-2.5 py-1.5 border border-gray-300 rounded text-xs';
+
+      const selPreset = buildSectionPresetSelect((chosenUrl, cleanLabel) => {
+        inpUrl.value = chosenUrl;
+        if (!inpLabel.value.trim()) {
+          inpLabel.value = cleanLabel.toUpperCase();
+        }
+      });
+      selPreset.classList.add('sm:col-span-4');
+
+      const btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'sm:col-span-1 px-2 py-1.5 bg-red-100 hover:bg-red-600 text-red-600 hover:text-white rounded text-xs cursor-pointer transition';
+      btnDel.title = 'Buang menu navbar';
+      btnDel.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+      btnDel.addEventListener('click', () => row.remove());
+
+      row.appendChild(inpLabel);
+      row.appendChild(selPreset);
+      row.appendChild(inpUrl);
+      row.appendChild(btnDel);
+      container.appendChild(row);
+    }
+
+    function appendFooterNavEditorRow(item) {
+      const container = document.getElementById('footerNavEditorList');
+      const row = document.createElement('div');
+      row.className = 'footer-nav-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2.5 rounded-lg border border-gray-200';
+
+      const inpLabel = document.createElement('input');
+      inpLabel.type = 'text';
+      inpLabel.placeholder = 'Label Pautan (cth: Utama)';
+      inpLabel.value = item.label || '';
+      inpLabel.className = 'fn-label sm:col-span-3 px-2.5 py-1.5 border border-gray-300 rounded text-xs font-semibold';
+
+      const inpUrl = document.createElement('input');
+      inpUrl.type = 'text';
+      inpUrl.placeholder = '#sec-... atau https://...';
+      inpUrl.value = item.url || '#top';
+      inpUrl.className = 'fn-url sm:col-span-4 px-2.5 py-1.5 border border-gray-300 rounded text-xs';
+
+      const selPreset = buildSectionPresetSelect((chosenUrl, cleanLabel) => {
+        inpUrl.value = chosenUrl;
+        if (!inpLabel.value.trim()) {
+          inpLabel.value = cleanLabel;
+        }
+      });
+      selPreset.classList.add('sm:col-span-4');
+
+      const btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'sm:col-span-1 px-2 py-1.5 bg-red-100 hover:bg-red-600 text-red-600 hover:text-white rounded text-xs cursor-pointer transition';
+      btnDel.title = 'Padam pautan footer';
+      btnDel.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+      btnDel.addEventListener('click', () => row.remove());
+
+      row.appendChild(inpLabel);
+      row.appendChild(selPreset);
+      row.appendChild(inpUrl);
+      row.appendChild(btnDel);
+      container.appendChild(row);
+    }
+
+    // ==================== MODALS & TOAST ====================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function switchEditTab(tabId) {
+      document.querySelectorAll('.edit-tab-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+      });
+      document.querySelectorAll('.edit-tab-btn').forEach((btn) => {
+        if (btn.getAttribute('data-tab-btn') === tabId) {
+          btn.className = 'edit-tab-btn px-3 py-2 rounded-lg transition cursor-pointer bg-accent text-white';
+        } else {
+          btn.className = 'edit-tab-btn px-3 py-2 rounded-lg transition cursor-pointer bg-white text-gray-600 hover:bg-gray-200 border border-gray-200';
+        }
+      });
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove('hidden');
+    }
+
+    function openEditModal(initialTab) {
+      const info = appState.eventInfo || {};
+      const ui = appState.uiConfig || {};
+      const distCats = appState.distanceCategories || [];
+      const ageCats = appState.ageGenderCategories || [];
+
+      document.getElementById('inpTitle').value = info.title || '';
+      document.getElementById('inpHeroBadge').value = ui.heroBadge || 'ACARA LARIAN RASMI';
+      document.getElementById('inpInfoBoxTitle').value = ui.infoBoxTitle || 'MAKLUMAT ACARA';
+      document.getElementById('inpLabelDate').value = ui.labelDate || 'TARIKH';
+      document.getElementById('inpLabelTime').value = ui.labelTime || 'MASA';
+      document.getElementById('inpLabelLocation').value = ui.labelLocation || 'LOKASI';
+      document.getElementById('inpDateText').value = info.dateText || '';
+      document.getElementById('inpTimeText').value = info.timeText || '';
+      document.getElementById('inpLocationText').value = info.locationText || '';
+      document.getElementById('inpRegStatus').value = info.registrationStatus || 'OPEN';
+      document.getElementById('inpRegUrl').value = info.registrationUrl || '#register-info';
+      document.getElementById('inpStatusOpenText').value = ui.statusOpenText || 'DIBUKA';
+      document.getElementById('inpStatusClosedText').value = ui.statusClosedText || 'DITUTUP';
+      document.getElementById('inpRegOpenBtnText').value = ui.regOpenBtnText || 'DAFTAR SEKARANG';
+      document.getElementById('inpRegClosedBtnText').value = ui.regClosedBtnText || 'PENDAFTARAN DITUTUP';
+      document.getElementById('inpCalendarLinkText').value = ui.calendarLinkText || 'Tambah ke kalendar saya';
+      document.getElementById('inpRegEndsTitle').value = ui.regEndsTitle || 'PENDAFTARAN TAMAT PADA';
+
+      document.getElementById('inpRegEndsAt').value = toDatetimeLocalValue(info.registrationEndsAt);
+      document.getElementById('inpCalStart').value = toDatetimeLocalValue(info.calendarStartIso);
+      document.getElementById('inpCalEnd').value = toDatetimeLocalValue(info.calendarEndIso);
+
+      document.getElementById('inpRegPopupTitle').value = ui.regPopupTitle || '';
+      document.getElementById('inpRegPopupBody').value = ui.regPopupBody || '';
+
+      document.getElementById('inpAboutSectionTitle').value = ui.aboutSectionTitle || 'TENTANG ACARA';
+      document.getElementById('inpCategoriesTitle').value = ui.categoriesTitle || 'KATEGORI JARAK LARIAN & HAK PELARI';
+      document.getElementById('inpAboutText').value = info.aboutText || '';
+
+      const count = Math.min(Math.max(distCats.length || 1, 1), 3);
+      document.getElementById('inpDistanceCount').value = String(count);
+      toggleDistanceEditorBoxes(count);
+
+      for (let i = 0; i < 3; i++) {
+        const d = distCats[i] || { name: '', desc: '' };
+        document.getElementById('inpDistName_' + i).value = d.name || '';
+        document.getElementById('inpDistDesc_' + i).value = d.desc || '';
+      }
+
+      document.getElementById('inpAgeGenderTitle').value = ui.ageGenderTitle || 'KATEGORI JANTINA & UMUR';
+      document.getElementById('ageGenderEditorList').innerHTML = '';
+      ageCats.forEach((item) => appendAgeGenderEditorRow(item));
+
+      document.getElementById('inpRacePackTitle').value = ui.racePackTitle || 'PENGAMBILAN PEK LARIAN';
+      document.getElementById('inpRacePack').value = info.racePackCollection || '';
+      document.getElementById('inpRegEndsNote').value = ui.regEndsNote || '';
+      document.getElementById('inpRegStatusOpenNote').value = ui.regStatusOpenNote || '';
+      document.getElementById('inpRegStatusClosedNote').value = ui.regStatusClosedNote || '';
+
+      refreshLogoPreviewsInModal();
+      renderSectionGuideChips();
+
+      document.getElementById('inpOrganisedByLabel').value = ui.organisedByLabel || 'Organised By :';
+      document.getElementById('inpBrandPart1').value = ui.brandPart1 || 'BANGGI';
+      document.getElementById('inpBrandPart2').value = ui.brandPart2 || 'FUN';
+      document.getElementById('inpBrandPart3').value = ui.brandPart3 || 'RUN';
+      document.getElementById('inpBrandColor1').value = ui.brandColor1 || '#111827';
+      document.getElementById('inpBrandColor2').value = ui.brandColor2 || '#F37021';
+      document.getElementById('inpBrandColor3').value = ui.brandColor3 || '#0284C7';
+      document.getElementById('inpBrandSubtext').value = ui.brandSubtext !== undefined ? ui.brandSubtext : 'Powered By YBMM';
+
+      document.getElementById('navbarMenuEditorList').innerHTML = '';
+      (ui.navbarLinks || []).forEach((lnk) => appendNavbarMenuEditorRow(lnk));
+
+      document.getElementById('footerNavEditorList').innerHTML = '';
+      (ui.footerNavLinks || []).forEach((lnk) => appendFooterNavEditorRow(lnk));
+
+      document.getElementById('inpFooterDesc').value = ui.footerDesc || '';
+      document.getElementById('inpFooterNavTitle').value = ui.footerNavTitle || 'NAVIGASI';
+      document.getElementById('inpFooterContactTitle').value = ui.footerContactTitle || 'HUBUNGI KAMI';
+      document.getElementById('inpFooterEmail').value = ui.footerEmail || '';
+      document.getElementById('inpFooterAddress').value = ui.footerAddress || '';
+      document.getElementById('inpSocialFb').value = ui.socialFb || '';
+      document.getElementById('inpSocialTt').value = ui.socialTt || '';
+      document.getElementById('inpFooterCopyright').value = ui.footerCopyright || '';
+
+      renderCategoryManagerList();
+
+      switchEditTab(initialTab || 'tab-utama');
+      openModal('editInfoModal');
+    }
+
+    function showInfoPopup(title, body, iconClass) {
+      document.getElementById('infoPopupTitle').textContent = title;
+      document.getElementById('infoPopupBody').textContent = body;
+      document.getElementById('infoPopupIcon').className = 'fa-solid ' + (iconClass || 'fa-circle-info');
+      openModal('infoPopupModal');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type) {
+      const toast = document.getElementById('toastNotification');
+      const icon = document.getElementById('toastIcon');
+      const msgEl = document.getElementById('toastMessage');
+
+      msgEl.textContent = msg;
+      if (type === 'error') {
+        icon.className = 'fa-solid fa-circle-exclamation text-red-400';
+      } else if (type === 'info') {
+        icon.className = 'fa-solid fa-circle-info text-blue-400';
+      } else {
+        icon.className = 'fa-solid fa-circle-check text-accent';
+      }
+
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4000);
+    }
+  </script>
 </body>
 </html>
